@@ -63,16 +63,15 @@
           <div class="decision"><h3>밴드 활동 순서대로: 곡 선정 → 악보 → 영상 → 일정</h3><p>곡 선정에서는 누구나 곡을 제안하고 '하고 싶어요'로 참여 의사를 남깁니다. 게시판에는 파트별 악보(PDF·이미지)를 올리고 파트로 걸러 보게 했고, 연습·공연 영상은 추천곡·공연·연습·연습곡으로 나눴습니다. 일정은 구글 캘린더처럼 보고 참석을 체크하며, 공휴일도 달력에 표시합니다.</p></div>
           <div class="device-showcase">
             <h3>공개 화면</h3>
-            <p>로그인 없이 보이는 화면입니다. 두 밴드가 같은 디자인을 쓰고, 휴대폰에서도 같은 구성으로 보입니다. 공동 홈·일정·휴대폰 화면은 통합 후(2026.11.18–24), 영상 화면은 통합 전 42 BAND(2026.11.17)에서 캡처했습니다. 곡 선정·악보게시판·사진첩은 멤버 전용이라 담지 않았고, 연락처가 있는 하단은 잘라냈습니다.</p>
-            <div class="device-grid">
+            <p>로그인 없이 보이는 화면입니다. 두 밴드가 같은 디자인을 씁니다. 공동 홈·일정 화면은 통합 후(2026.11.18–24), 영상 화면은 통합 전 42 BAND(2026.11.17)에서 캡처했습니다. 곡 선정·악보게시판·사진첩은 멤버 전용이라 담지 않았고, 연락처가 있는 하단은 잘라냈습니다.</p>
+            <div class="device-grid device-grid-solo">
               <div class="device-stack">
-                <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>weareband.vercel.app</span></div><a href="../../assets/band/hub.jpg" target="_blank" rel="noopener noreferrer" aria-label="공동 홈 화면 크게 보기"><img src="../../assets/band/hub.jpg" width="1200" height="750" alt="보라색 배너와 밴드 바로가기, 42 BAND·악사모 소개 카드가 보이는 WE ARE BAND 공동 홈" loading="lazy" decoding="async"></a><figcaption>공동 홈 · 두 밴드 소개와 바로가기</figcaption></figure>
+                <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/ 공동 홈</span></div><a href="../../assets/band/hub.jpg" target="_blank" rel="noopener noreferrer" aria-label="공동 홈 화면 크게 보기"><img src="../../assets/band/hub.jpg" width="1200" height="750" alt="보라색 배너와 밴드 바로가기, 42 BAND·악사모 소개 카드가 보이는 WE ARE BAND 공동 홈" loading="lazy" decoding="async"></a><figcaption>공동 홈 · 두 밴드 소개와 바로가기</figcaption></figure>
                 <div class="device-pair">
                   <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/42band/schedule</span></div><a href="../../assets/band/now-schedule.jpg" target="_blank" rel="noopener noreferrer" aria-label="42 BAND 일정 화면 크게 보기"><img src="../../assets/band/now-schedule.jpg" width="1200" height="683" alt="작은 달력과 공연·연습·기타 필터, 월간 달력이 있는 42 BAND 일정 화면" loading="lazy" decoding="async"></a><figcaption>일정 · 종류 필터와 월간 달력</figcaption></figure>
                   <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/videos</span></div><a href="../../assets/band/videos.jpg" target="_blank" rel="noopener noreferrer" aria-label="영상 모음 화면 크게 보기"><img src="../../assets/band/videos.jpg" width="1200" height="683" alt="연습곡·공연영상 등으로 나뉜 42 BAND 영상 모음 화면" loading="lazy" decoding="async"></a><figcaption>영상 · 추천곡·공연·연습·연습곡 분류</figcaption></figure>
                 </div>
               </div>
-              <figure class="device-phone"><div class="device-notch" aria-hidden="true"></div><a href="../../assets/band/now-mobile.jpg" target="_blank" rel="noopener noreferrer" aria-label="휴대폰 공동 홈 화면 크게 보기"><img src="../../assets/band/now-mobile.jpg" width="500" height="960" alt="휴대폰 폭에서 보이는 WE ARE BAND 공동 홈. 배너, 밴드 바로가기, 밴드 소개 카드가 세로로 쌓여 있음" loading="lazy" decoding="async"></a><figcaption>휴대폰 · 공동 홈</figcaption></figure>
             </div>
           </div>
           <div class="decision"><h3>밴드에 맞춘 로그인과 실시간 기능</h3><p>42 BAND는 구글 로그인으로, 악사모는 멤버들이 이메일 없이 가입하도록 전화번호·닉네임·비밀번호 방식으로 바꿨습니다. 접속 현황은 Supabase Realtime으로, 악보·사진 파일은 Supabase Storage로 처리하고 Vercel에 배포했습니다. 처음 넣은 채팅은 쓰임이 적어 8월에 정리했습니다.</p></div>
@@ -132,14 +131,14 @@
                 <tr><td>07.31</td><td>밴드 멤버가 PR로 보낸 곡 관리·보관 기능을 합치고 곡 삭제 오류 수정</td><td>악사모</td></tr>
                 <tr><td>08.04</td><td>채팅·알림 코드와 테이블 정리</td><td>악사모</td></tr>
                 <tr><td>11.17</td><td>밀린 PR·이슈 정리: 초대 코드 가입, 로컬 Supabase E2E와 CI, 개인정보처리방침</td><td>악사모</td></tr>
-                <tr><td>11.17 – 18</td><td>두 밴드를 한 사이트로 합치고 주소를 weareband.vercel.app으로 변경, 공동 홈 적용, 42 BAND 옛 주소는 새 사이트로 이동</td><td>WE ARE BAND</td></tr>
+                <tr><td>11.17 – 18</td><td>두 밴드를 한 사이트로 합치고 공동 홈 적용, 42 BAND 옛 주소는 새 사이트로 이동</td><td>WE ARE BAND</td></tr>
               </tbody>
             </table>
           </div>
         </section>
         <section id="result" class="case-section" aria-labelledby="result-title">
           <h2 id="result-title"><span>06</span> 결과 <small lang="en">RESULT</small></h2>
-          <p>2026.11.17–18에 두 사이트를 WE ARE BAND(weareband.vercel.app) 하나로 합쳐, 이제 저장소 하나만 고치면 두 밴드에 함께 반영됩니다. 가입은 관리자가 만든 초대 코드로만 신청할 수 있고, 멤버 승인과 관리자 권한은 밴드마다 따로 관리합니다.</p>
+          <p>2026.11.17–18에 두 사이트를 WE ARE BAND 하나로 합쳐, 이제 저장소 하나만 고치면 두 밴드에 함께 반영됩니다. 가입은 관리자가 만든 초대 코드로만 신청할 수 있고, 멤버 승인과 관리자 권한은 밴드마다 따로 관리합니다.</p>
           <p>GitHub Actions에서 로컬 Supabase로 E2E를 돌려, 코드가 바뀌어도 가입부터 글쓰기까지 다시 확인합니다. 2026.11.18 기준 밴드 2개에 승인된 멤버십은 12개입니다.</p>
         </section>
         <section id="evidence" class="case-section" aria-labelledby="evidence-title">
@@ -148,7 +147,6 @@
             <div><dt>기술</dt><dd>Next.js 16 · React 19 · TypeScript · Supabase(PostgreSQL · Auth · Storage · Realtime) · Vercel · Playwright E2E · GitHub Actions</dd></div>
             <div><dt>기록</dt><dd>두 저장소 커밋 기록(42 BAND 57개, 악사모·WE ARE BAND 55개 중 11월 통합 작업 25개), PR #11–#17, 2026.11.17–18 공개 화면. 저장소는 비공개입니다.</dd></div>
           </dl>
-          <div class="evidence-links" aria-label="프로젝트 관련 자료"><a href="https://weareband.vercel.app" target="_blank" rel="noopener noreferrer">WE ARE BAND 사이트 <span aria-hidden="true">↗</span></a></div>
         </section>
       </article>
     </div>
