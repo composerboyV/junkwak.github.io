@@ -31,7 +31,7 @@
       <h1>보안 작업</h1>
       <p class="case-headline">프로젝트마다 무엇을 막았고, 어떻게 했고, 어떻게 확인했는지 모았습니다.</p>
       <p class="case-summary">저장소 코드와 커밋, 테스트 기록, 배포 점검 기록에서 확인한 것만 적었습니다. 제가 직접 만든 부분만 담았고, 팀원 작업은 뺐습니다. 공개 문서라 서버 주소·키와 아직 고치지 않은 약점은 적지 않았습니다.</p>
-      <dl class="case-highlights case-context"><div><dt>실린 범위</dt><dd>개인·해커톤 프로젝트 4개의 보안 작업을 실었고, 항목마다 확인 방법을 함께 적었습니다.</dd></div><div><dt>회사 프로젝트</dt><dd>회사 서비스의 보안 구조와 정책은 사내 정보라 싣지 않았습니다. 피칼스캐너-M의 사이버보안 시험 결과 요약은 프로젝트 페이지에 있습니다.</dd></div></dl>
+      <dl class="case-highlights case-context"><div><dt>실린 범위</dt><dd>개인·해커톤 프로젝트 3개의 보안 작업을 실었고, 항목마다 확인 방법을 함께 적었습니다.</dd></div><div><dt>회사 프로젝트</dt><dd>회사 서비스의 보안 구조와 정책은 사내 정보라 싣지 않았습니다. 피칼스캐너-M의 사이버보안 시험 결과 요약은 프로젝트 페이지에 있습니다.</dd></div></dl>
     </div>
     <div class="case-layout">
       <aside class="case-contents">
@@ -39,8 +39,7 @@
           <p class="contents-label">목차 <span>CONTENTS</span></p>
           <a href="#mirai" aria-current="location"><span>01</span> 42 해커톤 · Mirai</a>
           <a href="#hackathon"><span>02</span> BidScope</a>
-          <a href="#band"><span>03</span> WE ARE BAND</a>
-          <a href="#coupang"><span>04</span> Coupang Viewer</a>
+          <a href="#coupang"><span>03</span> Coupang Viewer</a>
         </nav>
       </aside>
       <article class="case-article" aria-label="프로젝트별 보안 작업">
@@ -71,20 +70,8 @@
             <li><h3>로컬 전용·작업 수 제한</h3><dl><div><dt>막는 것</dt><dd>외부에서 접근, 작업 폭주</dd></div><div><dt>한 일</dt><dd>허용 호스트를 127.0.0.1·localhost로 묶었습니다. 동시에 진행되는 검토는 3개까지, 한 번에 하나씩 실행합니다. 모델 호출 횟수(120회)·입력 길이 상한을 넘으면 멈춥니다.</dd></div><div><dt>확인</dt><dd>테스트: 대기열 상한·취소, 예산 초과 시 성공으로 표시 안 됨(호스트 제한은 코드 확인만)</dd></div></dl></li>
           </ol>
         </section>
-        <section id="band" class="case-section" aria-labelledby="band-title">
-          <h2 id="band-title"><span>03</span> WE ARE BAND <small>42 BAND · 악사모 밴드 웹</small></h2>
-          <p>두 밴드 사이트를 합치며 밀린 보안 이슈를 함께 정리했습니다. <a href="../projects/band/">프로젝트 보기 ↗</a></p>
-          <ol class="sec-items">
-            <li><h3>연락처 노출 차단</h3><dl><div><dt>막는 것</dt><dd>공개 테이블에서 전화번호가 든 로그인용 이메일 노출</dd></div><div><dt>한 일</dt><dd><code>*_email</code> 컬럼 제거, profiles 원본 select는 본인·관리자만</dd></div><div><dt>확인</dt><dd>E2E privacy.spec (공개 행에 users.deviation-band.local 없음)</dd></div></dl></li>
-            <li><h3>초대 코드 가입</h3><dl><div><dt>막는 것</dt><dd>아무나 가입 신청</dd></div><div><dt>한 일</dt><dd>관리자 초대 코드 필수, 10자리(약 49비트) randomInt, 7일 만료, SHA-256 해시만 저장, 실패는 단일 문구</dd></div><div><dt>확인</dt><dd>E2E invite-signup.spec</dd></div></dl></li>
-            <li><h3>업로드 제한</h3><dl><div><dt>막는 것</dt><dd>미승인 계정 업로드·임의 파일</dd></div><div><dt>한 일</dt><dd>승인 멤버만 업로드, 버킷별 MIME(image/*, video/*)와 10/20/50MB 상한, 글·사진 삭제 시 파일 정리</dd></div><div><dt>확인</dt><dd>E2E uploads.spec (pending 업로드 거절, 이미지 외 거절)</dd></div></dl></li>
-            <li><h3>밴드 간 격리</h3><dl><div><dt>막는 것</dt><dd>다른 밴드 데이터 쓰기</dd></div><div><dt>한 일</dt><dd>is_band_member/admin/owner(security definer, search_path 고정)로 RLS 재작성, hub_posts 트리거로 작성자·밴드 변경 차단, update_band_profile RPC로 이름·slug 보호</dd></div><div><dt>확인</dt><dd>E2E multi-band.spec, hub-home.spec</dd></div></dl></li>
-            <li><h3>키·의존성</h3><dl><div><dt>막는 것</dt><dd>서비스 키 클라이언트 노출, 알려진 취약 의존성</dd></div><div><dt>한 일</dt><dd>createAdminClient는 server-only, next 16.4.6 + npm audit fix (critical 1·high 5 → 0)</dd></div><div><dt>확인</dt><dd>npm audit --omit=dev</dd></div></dl></li>
-            <li><h3>개인정보처리방침</h3><dl><div><dt>막는 것</dt><dd>처리 내용 불명확</dd></div><div><dt>한 일</dt><dd>/privacy 페이지(수집 항목, 처리, AWS 서울 보관, 기간), 가입 동의 체크</dd></div><div><dt>확인</dt><dd>E2E privacy.spec</dd></div></dl></li>
-          </ol>
-        </section>
         <section id="coupang" class="case-section" aria-labelledby="coupang-title">
-          <h2 id="coupang-title"><span>04</span> Coupang Order Viewer <small>Windows 데스크톱 도구</small></h2>
+          <h2 id="coupang-title"><span>03</span> Coupang Order Viewer <small>Windows 데스크톱 도구</small></h2>
           <p>개인 메일·주문 정보를 다루는 로컬 도구라 저장 방식을 챙겼습니다. <a href="../projects/coupang/">프로젝트 보기 ↗</a></p>
           <ol class="sec-items">
             <li><h3>메일 비밀번호 암호화 저장</h3><dl><div><dt>막는 것</dt><dd>설정 파일이 복사돼도 메일 비밀번호가 바로 읽히는 것</dd></div><div><dt>한 일</dt><dd>메일 비밀번호는 Windows DPAPI(현재 사용자 범위)로 암호화해 설정 파일에 저장하고, 쓸 때만 복호화합니다.</dd></div><div><dt>확인</dt><dd>코드 확인(테스트 없음)</dd></div></dl></li>
