@@ -115,7 +115,7 @@ const projects = [
     "icon": "🎸",
     "title": "WE ARE BAND · 42 BAND · 악사모",
     "subtitle": "밴드 악보·곡 선정·일정 공유",
-    "period": "2026.07 — 2026.11",
+    "period": "2026.07 — 2026.12",
     "description": "밴드 멤버들이 곡을 제안하고, 악보와 영상을 나누며, 합주 일정을 확인하는 웹사이트입니다.",
     "tags": [
       "Next.js",
