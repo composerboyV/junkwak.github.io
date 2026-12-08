@@ -1,20 +1,25 @@
 const groupsEl = document.querySelector('#project-groups');
 const menu = document.querySelector('#navigation');
 const toggle = document.querySelector('.menu-toggle');
+// en/index.html loads this same script with English card data (en/projects.js).
+const EN = document.documentElement.lang === 'en';
 const labels = { work: 'PROFESSIONAL', ai: 'AI AGENTS', personal: 'PERSONAL', study: '42 / LEARNING' };
 // Cards are shown in these groups, in this order; each project's "category" in projects.js picks its group.
 const groups = [
-  { id: 'work', title: '경력 · AICU', note: '회사에서 만들고 운영하는 헬스케어 서비스' },
-  { id: 'ai', title: 'AI 에이전트 · 해커톤', note: 'LLM 에이전트를 실제 서비스 위에서 동작하게 만든 프로젝트' },
-  { id: 'personal', title: '개인 도구', note: '직접 쓰려고 만든 웹과 데스크톱 도구' },
-  { id: 'study', title: '42 · 학습', note: 'C · C++로 시스템 기본기를 다진 과제' }
+  { id: 'work', title: EN ? 'Work · AICU' : '경력 · AICU', note: EN ? 'Healthcare services I build and run at work' : '회사에서 만들고 운영하는 헬스케어 서비스' },
+  { id: 'ai', title: EN ? 'AI agents · Hackathons' : 'AI 에이전트 · 해커톤', note: EN ? 'Projects that put LLM agents to work inside real services' : 'LLM 에이전트를 실제 서비스 위에서 동작하게 만든 프로젝트' },
+  { id: 'personal', title: EN ? 'Personal tools' : '개인 도구', note: EN ? 'Web and desktop tools I built for my own use' : '직접 쓰려고 만든 웹과 데스크톱 도구' },
+  { id: 'study', title: EN ? '42 · Learning' : '42 · 학습', note: EN ? 'C and C++ projects that built my systems fundamentals' : 'C · C++로 시스템 기본기를 다진 과제' }
 ];
+// A card whose detail page exists only in Korean says so on its button.
+const detailText = project => !EN ? '자세히 보기' : project.detailLang === 'ko' ? 'Details (Korean)' : 'Read more';
+const detailLabel = project => EN ? `${project.title}: ${detailText(project)}` : `${project.title} 자세히 보기`;
 const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const tagsHTML = tags => `<div class="tags">${tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join('')}</div>`;
 const statusHTML = status => status ? `<p class="project-status">${escapeHTML(status)}</p>` : '';
 const awardHTML = award => award ? `<p class="project-award">${escapeHTML(award)}</p>` : '';
 const iconHTML = project => project.appIcon
-  ? `<span class="project-icon project-app-icon"><img src="${escapeHTML(project.appIcon)}" alt="${escapeHTML(project.appIconAlt || `${project.title} 앱 아이콘`)}" width="46" height="46" loading="lazy"></span>`
+  ? `<span class="project-icon project-app-icon"><img src="${escapeHTML(project.appIcon)}" alt="${escapeHTML(project.appIconAlt || (EN ? `${project.title} app icon` : `${project.title} 앱 아이콘`))}" width="46" height="46" loading="lazy"></span>`
   : project.logo
     ? `<span class="project-brand"><img src="${escapeHTML(project.logo)}" alt="${escapeHTML(project.logoAlt || project.title)}" width="164" height="39"></span>`
     : project.badge
@@ -32,7 +37,7 @@ const cardHTML = project => `<article class="project-card${project.thumbnail ? '
   <h3>${escapeHTML(project.title)}</h3><p class="project-sub">${escapeHTML(project.subtitle)}</p><p class="project-period">${escapeHTML(project.period)}</p>
   ${awardHTML(project.award)}${statusHTML(project.status)}
   <p class="project-desc">${escapeHTML(project.description)}</p>${tagsHTML(project.tags)}
-  <div class="card-bottom"><span>${escapeHTML(project.role)}</span><a class="detail-button" href="${escapeHTML(project.url)}" aria-label="${escapeHTML(project.title)} 자세히 보기">자세히 보기 <span aria-hidden="true">↗</span></a></div>
+  <div class="card-bottom"><span>${escapeHTML(project.role)}</span><a class="detail-button" href="${escapeHTML(project.url)}"${project.detailLang ? ` hreflang="${project.detailLang}"` : ''} aria-label="${escapeHTML(detailLabel(project))}">${detailText(project)} <span aria-hidden="true">↗</span></a></div>
 </article>`;
 
 const grouped = groups.map(group => ({ ...group, items: projects.filter(project => project.category === group.id) }));

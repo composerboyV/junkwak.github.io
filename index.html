@@ -12,6 +12,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <title>곽준기 | Junki Kwak — Portfolio</title>
+  <link rel="alternate" hreflang="ko" href="https://composerboyv.github.io/junkwak.github.io/">
+  <link rel="alternate" hreflang="en" href="https://composerboyv.github.io/junkwak.github.io/en/">
+  <script>
+    // English is the default. The KR switch adds ?lang=ko once and the choice is remembered, so
+    // Korean visitors (and "← 프로젝트 목록" links back here) stay on this page.
+    (() => {
+      let korean = /[?&]lang=ko\b/.test(location.search);
+      try {
+        if (korean) localStorage.setItem('lang', 'ko');
+        korean = korean || localStorage.getItem('lang') === 'ko';
+      } catch (error) {}
+      if (!korean) location.replace(`./en/${location.hash}`);
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="./style.css">
@@ -24,6 +38,7 @@
   <a class="skip" href="#main">본문으로 이동</a>
   <aside class="sidebar">
     <a class="brand" href="#about" aria-label="곽준기 포트폴리오 처음으로">jk<span>.</span></a>
+    <p class="lang-switch" aria-label="언어 선택"><a class="lang-link" href="./en/" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><span aria-current="true">KR</span></p>
     <div class="sidebar-intro"><strong>JUNKI KWAK</strong><span>Full Stack Engineer</span></div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="메뉴"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <nav id="navigation" aria-label="주요 메뉴">
@@ -83,13 +98,13 @@
     </section>
     <section id="education" class="section">
       <header class="section-heading"><div><span class="eyebrow">05</span><h2 lang="en">Education</h2></div></header>
-      <div class="education-list"><article><span>2024.02 — 2026.02</span><div><h3>42 Gyeongsan</h3><p>소프트웨어 개발 교육 · C/C++, Unix, 네트워크, 동료 학습</p></div></article><article><span>2019.03 — 2022.02</span><div><h3>영남대학교 교육대학원</h3><p>음악교육과 석사</p></div></article><article><span>2013.03 — 2018.08</span><div><h3>영남대학교 음악대학</h3><p>작곡 전공 학사</p></div></article></div>
+      <div class="education-list"><article><span>2024.02 — 2026.08</span><div><h3>42 Gyeongsan</h3><p>소프트웨어 개발 교육 · C/C++, Unix, 네트워크, 동료 학습</p></div></article><article><span>2019.03 — 2022.02</span><div><h3>영남대학교 교육대학원</h3><p>음악교육과 석사</p></div></article><article><span>2013.03 — 2018.08</span><div><h3>영남대학교 음악대학</h3><p>작곡 전공 학사</p></div></article></div>
     </section>
     <section id="press" class="section">
       <header class="section-heading"><div><span class="eyebrow">06</span><h2 lang="en">Press</h2></div><p class="section-note">참여한 활동이 소개된 기사입니다.</p></header>
       <div class="education-list press-list"><article><span>2026.11.20 · 전자신문</span><div><h3><a href="https://www.etnews.com/20261120000198" target="_blank" rel="noopener noreferrer">42경산, 글로벌 무대서 혁신 AI·SW 역량 입증… '2026년 42 아시아 해커톤' 3위 입상 ↗</a></h3><p>42 Asia Hackathon 2026 in Tokyo 3위 · TEAM Mirai 개발 참여</p></div></article><article><span>2025.08.20 · 경북일보</span><div><h3><a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4049844" target="_blank" rel="noopener noreferrer">경산이노베이션아카데미, 미래 AI 인재 육성 앞장서 ↗</a></h3><p>42경산 교육생 봉사 동아리의 초등학생 AI 코딩 교실</p></div></article><article><span>2024.12.19 · 전자신문</span><div><h3><a href="https://www.etnews.com/20241219000100" target="_blank" rel="noopener noreferrer">과기정통부 지원 '42경산', “도약 향한 첫걸음” 성과공유회 개최 ↗</a></h3><p>42경산 성과공유회 · 포티투 밴드 드럼과 총괄</p></div></article><article><span>2024.11.24 · 위키트리</span><div><h3><a href="https://www.wikitree.co.kr/articles/1002876" target="_blank" rel="noopener noreferrer">'42경산, KT Cloud IDC' 견학 통해 디지털 시대 핵심 기술 경험 ↗</a></h3><p>KT Cloud 데이터센터(IDC) 견학 참여</p></div></article></div>
     </section>
-    <section id="contact" class="section contact-section"><span class="eyebrow">07 / GET IN TOUCH</span><h2>연락은<br><span>언제든 환영합니다.</span></h2><p>개발·협업·채용 관련 문의는 아래 이메일로 보내주세요.</p><div class="contact-row"><a class="email-link" href="mailto:ruito@naver.com">ruito@naver.com</a></div><footer><span>© 2026 JUNKI KWAK</span><span>LAST UPDATED · 2026.12.07</span><a href="#about">BACK TO TOP ↑</a></footer></section>
+    <section id="contact" class="section contact-section"><span class="eyebrow">07 / GET IN TOUCH</span><h2>연락은<br><span>언제든 환영합니다.</span></h2><p>개발·협업·채용 관련 문의는 아래 이메일로 보내주세요.</p><div class="contact-row"><a class="email-link" href="mailto:ruito@naver.com">ruito@naver.com</a></div><footer><span>© 2026 JUNKI KWAK</span><span>LAST UPDATED · 2026.12.08</span><a href="#about">BACK TO TOP ↑</a></footer></section>
   </main>
 </body>
 </html>

@@ -20,6 +20,8 @@ http://127.0.0.1:8765 에서 확인합니다. 빌드나 패키지 설치가 필�
 - `project.css`, `project.js`: 상세 페이지 공통 스타일과 현재 목차 표시
 - `style.css`: 반응형 화면, 인쇄, 접근성 스타일
 - `app.js`: 묶음별 프로젝트 카드, 상세 페이지 연결, 모바일 메뉴, 현재 섹션 표시
+- `en/index.html`, `en/projects.js`: 영어 홈과 영어 카드 데이터. 카드 id·category·순서는 `projects.js`와 같게 둡니다. 영어 상세 페이지가 아직 없는 카드는 `"detailLang": "ko"`로 표시하고, 버튼에 "Details (Korean)"가 뜹니다.
+- `projects/<id>/en/index.html`: 영어 상세 페이지(현재 `mirai`만). 상세 스크립트(`mirai.js`, `architecture-viewer.js`)와 `app.js`는 `<html lang>`을 보고 한국어·영어 문구를 고릅니다. 페이지 상단의 `.lang-link`로 두 언어를 오갑니다.
 
 GitHub Pages는 `main` 브랜치의 루트에서 배포합니다. `.nojekyll`을 유지합니다.
 

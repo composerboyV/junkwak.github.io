@@ -1,17 +1,18 @@
 // Move the live diagram into a modal so its interactions and current state stay intact.
 (() => {
   if (typeof HTMLDialogElement === 'undefined') return;
+  const EN = document.documentElement.lang === 'en';
 
   document.querySelectorAll('.ax, .m-arch').forEach((diagram, index) => {
     const head = diagram.querySelector('.ax-head, .m-arch-head');
     if (!head) return;
-    const name = diagram.querySelector('.ax-title, .m-arch-title')?.textContent || '시스템 구성도';
+    const name = diagram.querySelector('.ax-title, .m-arch-title')?.textContent || (EN ? 'System diagram' : '시스템 구성도');
     const open = document.createElement('button');
     open.type = 'button';
     open.className = 'architecture-expand';
-    open.textContent = '넓게 보기 ↗';
+    open.textContent = EN ? 'Open wide ↗' : '넓게 보기 ↗';
     open.setAttribute('aria-haspopup', 'dialog');
-    open.setAttribute('aria-label', `${name} 넓게 보기`);
+    open.setAttribute('aria-label', EN ? `Open ${name} wide` : `${name} 넓게 보기`);
     head.append(open);
 
     const dialog = document.createElement('dialog');
@@ -27,8 +28,8 @@
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'architecture-close';
-    close.textContent = '닫기 ×';
-    close.setAttribute('aria-label', '넓게 보기 닫기');
+    close.textContent = EN ? 'Close ×' : '닫기 ×';
+    close.setAttribute('aria-label', EN ? 'Close the wide view' : '넓게 보기 닫기');
     close.autofocus = true;
     toolbar.append(title, close);
     const content = document.createElement('div');

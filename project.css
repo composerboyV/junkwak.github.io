@@ -370,3 +370,7 @@ figure.incident-log { margin-top: 14px; }
   .device-phone { width: min(240px, 70%); margin-inline: auto; }
 }
 .device-single { max-width: 560px; margin-top: 28px; }
+
+/* Language switch (한국어 ↔ English) */
+.lang-switch { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; letter-spacing: 1px; color: var(--muted); }
+.lang-switch [aria-current] { color: var(--ink); }

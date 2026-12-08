@@ -3,8 +3,11 @@
 (() => {
   const graph = document.querySelector('#m-graph');
   if (!graph) return;
-  const MINE = '내 담당', TEAM = '팀원', BOTH = '함께';
-  const D = {
+  // projects/mirai/en/ loads this same script; the page's lang picks the text.
+  const EN = document.documentElement.lang === 'en';
+  const MINE = EN ? 'Mine' : '내 담당', TEAM = EN ? 'Teammate' : '팀원', BOTH = EN ? 'Shared' : '함께';
+  const MADE = EN ? 'What I built' : '만든 것';
+  const KO_D = {
     c1: { title: '방문자 · 회원 화면', owner: MINE, path: 'server/pages.mjs · server/public/mirai/', what: '리버스 엔지니어링으로 파악해 가져온 CCIFJ 웹사이트 791페이지 위에 AI 개요·채팅·My Page를 얹은 화면', made: '원본 HTML은 건드리지 않고 응답할 때 Mirai 스크립트를 삽입하고, 로그인·가입 폼을 회원 API에 연결', why: '실제 TYPO3 사이트에도 스크립트 한 줄로 붙일 수 있다는 걸 보여주려고' },
     c2: { title: '직원 워크스페이스', owner: MINE, path: 'server/public/admin/', what: '승인·매칭 검토·CRM·자료실·인사이트를 한곳에서 보는 직원 화면 (4개 언어)', made: '두 직원 화면을 /admin/ 하나로 합치고, Odoo식 CRM 레코드와 행사 캘린더를 붙임', why: '에이전트가 준비한 결과를 직원이 한 화면에서 결정하도록' },
     c3: { title: 'WhatsApp', owner: MINE, path: 'server/api/whatsapp.mjs', what: '회원이 WhatsApp으로 물으면 홈페이지와 같은 A1이 출처 링크와 함께 답함', made: '서명 확인 후 즉시 200, 번호 붙인 후속 질문, 중복 전달 무시, 발신자별 순서·분당 15건 제한', why: '별도 게이트웨이 서버 없이 사이트와 함께 배포하려고' },
@@ -25,6 +28,28 @@
     d5: { title: 'Mistral · Claude · OpenAI', owner: BOTH, path: 'services/agents/policies/', what: '에이전트의 모델 호출과 mistral-embed 임베딩', madeLabel: '나눈 방식', made: '팀원 에이전트는 Mistral·Claude, 내 인사이트 에이전트 v1은 OpenAI Responses API를 직접 호출', why: '출력은 모두 JSON Schema로 받아 검증하려고' },
     d6: { title: 'SQLite', owner: TEAM, path: 'services/agents/', what: '에이전트 상태와 지식 인덱스(임베딩)', madeLabel: '손댄 것', made: 'Azure 공유 저장소에서 에이전트 준비 상태 확인이 느려지지 않게 조회를 바꿈', why: '앱 시작과 상태 확인이 빨라야 해서' }
   };
+  const EN_D = {
+    c1: { title: 'Visitor · member pages', owner: MINE, path: 'server/pages.mjs · server/public/mirai/', what: 'Pages that add an AI overview, chat and My Page on top of the 791-page CCIFJ website, which we studied through reverse engineering and brought over', made: 'Leaves the original HTML untouched, inserts the Mirai script when a page is served, and connects the login and sign-up forms to the member API', why: 'To show it could be added to the real TYPO3 site with a single script tag' },
+    c2: { title: 'Staff workspace', owner: MINE, path: 'server/public/admin/', what: 'One staff screen for approvals, match reviews, CRM, the document library and insights (4 languages)', made: 'Merged two staff screens into a single /admin/, and added Odoo-style CRM records and an event calendar', why: 'So staff can decide on what the agents prepared, all on one screen' },
+    c3: { title: 'WhatsApp', owner: MINE, path: 'server/api/whatsapp.mjs', what: 'When members ask on WhatsApp, the same A1 as on the website answers with source links', made: 'Replies 200 right after checking the signature; numbered follow-up questions; ignores duplicate deliveries; keeps each sender in order with a limit of 15 messages per minute', why: 'To deploy it together with the site, without a separate gateway server' },
+    c4: { title: 'Prisme.ai', owner: TEAM, path: 'docs/prisme-demo.md', what: 'A signed bridge that calls A1 from the Prisme.ai chat, so other agents can pull CCIFJ information like a plugin', madeLabel: 'Where it connects', made: 'The bridge in the Node server takes the call and returns the same A1 answer as the website', why: 'So the same answer comes back inside existing tools too' },
+    deploy: { title: 'GitHub Actions → Azure', owner: BOTH, path: '.github/workflows/', what: 'Deploys to Azure App Service on every merge to main and checks that it is healthy', made: 'Azure OIDC login (no stored secrets) and a /api/health check after each deployment. Bundling the Python runtime into the ZIP was a teammate\'s work', why: 'So every merged PR is deployed the same way' },
+    core: { title: 'Web server core', owner: MINE, path: 'server/app.mjs · server/api/', what: 'The one server where the browser and every channel meet. It handles authentication, permissions, storage and agent calls', made: 'scrypt and HMAC session cookies, same-origin and JSON checks, Brotli and ETag caching', why: 'So agents only return results, while Node keeps control of writes and permissions' },
+    gate: { title: 'Approval gate', owner: MINE, path: 'server/api/admin.mjs', what: 'Proposal requests drafted by the agents are sent only after staff approve them', made: 'Approval needs the hash of the text the staff member saw; editing after approval sends it back to draft (409); each approval and send step locks the row and checks its state', why: 'Because a code review found a race condition where edited text could go out without approval' },
+    docs: { title: 'Document library', owner: MINE, path: 'server/agents/documents.mjs', what: 'Turns PDFs and DOCX files uploaded by staff into summaries, calendar entries, member emails and knowledge for A1', made: 'Text extraction with pdf.js in the browser, Tesseract OCR for scans, SHA-256 duplicate checks, and only published documents included in A1 search', why: 'So A1 can cite CCIFJ documents down to the page number' },
+    insight: { title: 'Insight agent v1', owner: MINE, path: 'server/insights/workflow.mjs', what: 'Picks companies to follow up with from company records and writes a proposal report (later extended into the A4 staff chat)', made: 'plan (up to 3 companies) → industry news search → report. A strict JSON Schema with IDs bound to an enum, checked again on the server', why: 'So the model cannot invent companies or sources' },
+    a1: { title: 'A1 · Multilingual Concierge', owner: TEAM, path: 'services/agents/', what: 'Answers visitor questions with numbered sources; when there is no evidence, it does not guess and points to a staff contact instead', madeLabel: 'Where it connects', made: 'Plugged into the answer and reply contracts. The AI overview, chat, WhatsApp and Prisme.ai all use the same A1', why: 'So answers without evidence never reach members' },
+    a2: { title: 'A2 · Personal Membership Manager', owner: TEAM, path: 'services/agents/', what: 'Picks events and services from a new member\'s goals and interests, and explains why they fit', madeLabel: 'Where it connects', made: 'Shown on the My Page dashboard through the recommend and journey contracts', why: 'To show members what to do first' },
+    a3: { title: 'A3 · Evidence-based B2B Matching', owner: MINE, path: 'services/agents/', what: 'Organizes an introduction request into candidate companies with evidence for each condition (met, not met, unconfirmed)', made: 'match and draftProposal contracts → staff review → approval gate', why: 'So the AI does not decide; staff do' },
+    a4: { title: 'A4 · Demand Insight', owner: MINE, path: 'services/agents/', what: 'Uses data gathered by the other agents to show staff what members need and which connections are needed', made: 'Took over from insight agent v1 and extended it into a staff chat', why: 'So code computes the numbers and the model only writes the interpretation' },
+    d1: { title: 'Azure MySQL', owner: MINE, path: 'db/migrations/', what: 'Member, conversation, case, decision and CRM records (dedicated database mirai_ccifj)', made: 'The app account can only read and write, and TLS is required. Verified that admin-level access and access to other databases are actually refused', why: 'So even if the app were compromised, it could not touch the schema or other services\' databases' },
+    d2: { title: 'Blob Storage', owner: MINE, path: 'scripts/assets/', what: '3,826 images (781 MiB) from the saved copy of the site', made: 'Uploaded only the images in use and rewrote their URLs when serving pages. Confirmed 0 broken images across 792 pages', why: 'To keep the repository and the deployment ZIP light (ZIP 20.7 MiB)' },
+    d3: { title: 'Odoo · GetResponse', owner: MINE, path: 'server/integrations/', what: 'Passes inquiries, matches and sent proposals to the CRM as leads, activities and emails', made: 'Queues requests in the real API format in an outbox and switches between demo and live modes. API keys are attached only when sending', why: 'To show the integration as it would really work, even without real accounts' },
+    d4: { title: 'French public company APIs', owner: MINE, path: 'server/company-research/', what: 'Looks up company registration data and official notices through recherche-entreprises and BODACC', made: 'Links sourced company research to member registration, and leaves financial data blank when it is not registered', why: 'To fill company information only from public sources' },
+    d5: { title: 'Mistral · Claude · OpenAI', owner: BOTH, path: 'services/agents/policies/', what: 'Model calls for the agents and mistral-embed embeddings', madeLabel: 'How we split it', made: 'Teammates\' agents call Mistral and Claude; my insight agent v1 calls the OpenAI Responses API directly', why: 'To receive every output as JSON Schema and validate it' },
+    d6: { title: 'SQLite', owner: TEAM, path: 'services/agents/', what: 'Agent state and the knowledge index (embeddings)', madeLabel: 'What I changed', made: 'Changed the queries so agent readiness checks do not slow down on Azure shared storage', why: 'Because app startup and health checks need to be fast' }
+  };
+  const D = EN ? EN_D : KO_D;
   const CH = ['l_c1', 'l_c2', 'l_c3', 'l_c4', 'bus1', 'in_core'];
   const R = {
     c1: [['c1', 'core'], ['l_c1', 'bus1', 'in_core']],
@@ -77,7 +102,7 @@
     if (d) { panel.owner.textContent = d.owner; panel.owner.dataset.kind = KIND[d.owner]; }
     panel.path.textContent = d ? d.path : '';
     panel.what.textContent = d ? d.what : hint.what;
-    panel.madeK.textContent = d ? (d.madeLabel || '만든 것') : hint.madeK;
+    panel.madeK.textContent = d ? (d.madeLabel || MADE) : hint.madeK;
     panel.made.textContent = d ? d.made : hint.made;
     panel.why.textContent = d ? d.why : hint.why;
   }
@@ -112,7 +137,7 @@
     b.setAttribute('aria-label', label);
     return b;
   };
-  const zoomOut = mk('－', '축소'), zoomIn = mk('＋', '확대'), zoomFit = mk('맞춤', '상자에 맞추기');
+  const zoomOut = mk('－', EN ? 'Zoom out' : '축소'), zoomIn = mk('＋', EN ? 'Zoom in' : '확대'), zoomFit = mk(EN ? 'Fit' : '맞춤', EN ? 'Fit to the box' : '상자에 맞추기');
   const pct = document.createElement('span');
   pct.className = 'm-zoom-pct';
   bar.append(zoomOut, pct, zoomIn, zoomFit);

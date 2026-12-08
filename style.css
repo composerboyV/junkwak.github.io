@@ -160,3 +160,6 @@
 .contact-row{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;margin:30px 0}
 .contact-row .email-link{margin:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:#7351b566}
 .press-list h3{font-size:17px;line-height:1.6;letter-spacing:-.3px}.press-list h3 a{border-bottom:1px solid #cfc6db}.press-list h3 a:hover{color:var(--purple);border-color:var(--purple)}.press-list article>span{font-size:13px}
+
+/* Language switch (한국어 ↔ English) */
+.lang-switch{display:flex;align-items:center;gap:7px;margin:0;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#6f688a}.lang-switch a{color:#b8b2cb}.lang-switch a:hover{color:#e6ceff}.lang-switch [aria-current]{color:#fff}.sidebar>.lang-switch{position:absolute;top:46px;right:26px}@media(max-width:800px){.sidebar>.lang-switch{position:static;order:2;margin-right:6px}.sidebar-intro{order:1}.menu-toggle{order:3}}
