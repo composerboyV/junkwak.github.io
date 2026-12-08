@@ -1,7 +1,12 @@
 // Shared interactive architecture. Each `.ax` holds its data in <script type="application/json" class="ax-data">.
 // Hover or focus lights a box and its links, click pins it; example buttons replay a request step by step.
 (() => {
-  const OWNER = { mine: '내 담당', team: '팀원', both: '함께' };
+  // English pages (<html lang="en">) get English labels; the diagram data itself comes from each page.
+  const EN = document.documentElement.lang === 'en';
+  const L = EN
+    ? { sub: 'Hover over or tap a box to light up its links and see the details below.', plays: 'Replay an example', fit: 'Fit', fitLabel: 'Fit to the box', zoomOut: 'Zoom out', zoomIn: 'Zoom in', diagram: 'System diagram', prev: '← Back', next: 'Next →', close: 'Close', input: 'Input', output: 'Output', hint: 'Hover over or tap a box', what: 'What it does', howTo: 'How to read it', whyK: 'Why', soloWhat: 'Each box shows what it does and where the code lives.', teamWhat: 'Boxes marked ● with a purple border are mine; grey boxes were built by teammates.', pin: 'Click a box to pin its description; click it again to release.', playHint: 'Press an example button above to see, step by step, how a real request is handled.', flowHint: 'Only the connected boxes and lines stay lit, so you can see where the data flows.', built: 'How it works', made: 'What I built' }
+    : { sub: '상자에 마우스를 올리거나 누르면 연결이 밝아지고 아래에 설명이 나옵니다.', plays: '예시 재생', fit: '맞춤', fitLabel: '상자에 맞추기', zoomOut: '축소', zoomIn: '확대', diagram: '시스템 구성도', prev: '← 이전', next: '다음 →', close: '닫기', input: '들어오는 값', output: '나가는 값', hint: '상자에 마우스를 올리거나 눌러보세요', what: '하는 일', howTo: '보는 법', whyK: '이유', soloWhat: '상자마다 맡은 일과 실제 코드 위치가 나옵니다.', teamWhat: '● 표시와 보라 테두리가 제가 맡은 부분이고, 회색 상자는 팀원이 맡았습니다.', pin: '상자를 누르면 설명이 고정되고, 다시 누르면 풀립니다.', playHint: '위의 예시 버튼을 누르면 실제 요청이 어떤 순서로 처리되는지 단계별로 보여줍니다.', flowHint: '연결된 상자와 선만 밝게 남아서 데이터가 어디로 흐르는지 보입니다.', built: '구현', made: '만든 것' };
+  const OWNER = EN ? { mine: 'Mine', team: 'Teammate', both: 'Shared' } : { mine: '내 담당', team: '팀원', both: '함께' };
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -29,7 +34,7 @@
 
     const head = el('div', 'ax-head');
     const intro = el('div');
-    intro.append(el('p', 'ax-title', data.title), el('p', 'ax-sub', data.sub || '상자에 마우스를 올리거나 누르면 연결이 밝아지고 아래에 설명이 나옵니다.'));
+    intro.append(el('p', 'ax-title', data.title), el('p', 'ax-sub', data.sub || L.sub));
     head.append(intro);
     if (!data.solo) {
       const legend = el('p', 'ax-legend');
@@ -42,15 +47,15 @@
 
     const plays = el('div', 'ax-plays');
     if (scenarios.length) {
-      plays.append(el('span', 'ax-plays-k', '예시 재생'));
+      plays.append(el('span', 'ax-plays-k', L.plays));
       root.append(plays);
     }
     // Zoom controls: the diagram always fits its box first; zooming in lets you scroll around it.
     const zoomBar = el('div', 'ax-zoom');
-    const zoomOut = el('button', '', '－'), zoomFit = el('button', '', '맞춤'), zoomIn = el('button', '', '＋');
-    zoomOut.setAttribute('aria-label', '축소');
-    zoomIn.setAttribute('aria-label', '확대');
-    zoomFit.setAttribute('aria-label', '상자에 맞추기');
+    const zoomOut = el('button', '', '－'), zoomFit = el('button', '', L.fit), zoomIn = el('button', '', '＋');
+    zoomOut.setAttribute('aria-label', L.zoomOut);
+    zoomIn.setAttribute('aria-label', L.zoomIn);
+    zoomFit.setAttribute('aria-label', L.fitLabel);
     [zoomOut, zoomFit, zoomIn].forEach(b => { b.type = 'button'; });
     const zoomPct = el('span', 'ax-zoom-pct');
     zoomBar.append(zoomOut, zoomPct, zoomIn, zoomFit);
@@ -58,7 +63,7 @@
 
     const scroll = el('div', 'ax-scroll');
     scroll.tabIndex = 0;
-    scroll.setAttribute('aria-label', '시스템 구성도');
+    scroll.setAttribute('aria-label', L.diagram);
     const sizer = el('div', 'ax-sizer');
     const graph = el('div', 'ax-graph');
     const edgeSvg = svg('svg', { class: 'ax-edges', 'aria-hidden': 'true' });
@@ -122,9 +127,9 @@
       return { box, k, v, pre };
     });
     const ctrl = el('div', 'ax-ctrl');
-    const prev = el('button', '', '← 이전');
-    const next = el('button', '', '다음 →');
-    const stop = el('button', '', '닫기');
+    const prev = el('button', '', L.prev);
+    const next = el('button', '', L.next);
+    const stop = el('button', '', L.close);
     const count = el('span');
     [prev, next, stop].forEach(b => { b.type = 'button'; });
     ctrl.append(prev, next, stop, count);
@@ -340,8 +345,8 @@
         pOwner.hidden = false; pOwner.dataset.kind = 'step'; pOwner.textContent = `${play.i + 1} / ${sc.steps.length}`;
         pPath.textContent = n ? n.title : '';
         cols.dataset.mode = 'play';
-        show(slots[0], '들어오는 값', '', st.in);
-        show(slots[1], '나가는 값', '', st.out);
+        show(slots[0], L.input, '', st.in);
+        show(slots[1], L.output, '', st.out);
         show(slots[2], null);
         prev.disabled = play.i === 0;
         next.disabled = play.i === sc.steps.length - 1;
@@ -357,20 +362,20 @@
       delete cols.dataset.mode;
       const n = active ? byId[active] : null;
       if (!n) {
-        pTitle.textContent = '상자에 마우스를 올리거나 눌러보세요';
+        pTitle.textContent = L.hint;
         pOwner.hidden = true; pPath.textContent = '';
-        show(slots[0], '하는 일', data.solo ? '상자마다 맡은 일과 실제 코드 위치가 나옵니다.' : '● 표시와 보라 테두리가 제가 맡은 부분이고, 회색 상자는 팀원이 맡았습니다.');
-        show(slots[1], '보는 법', '상자를 누르면 설명이 고정되고, 다시 누르면 풀립니다.');
-        show(slots[2], '예시 재생', scenarios.length ? '위의 예시 버튼을 누르면 실제 요청이 어떤 순서로 처리되는지 단계별로 보여줍니다.' : '연결된 상자와 선만 밝게 남아서 데이터가 어디로 흐르는지 보입니다.');
+        show(slots[0], L.what, data.solo ? L.soloWhat : L.teamWhat);
+        show(slots[1], L.howTo, L.pin);
+        show(slots[2], L.plays, scenarios.length ? L.playHint : L.flowHint);
         return;
       }
       pTitle.textContent = n.title;
       pOwner.hidden = data.solo || !n.owner;
       if (!pOwner.hidden) { pOwner.textContent = owner[n.owner]; pOwner.dataset.kind = n.owner; }
       pPath.textContent = n.path || '';
-      show(slots[0], '하는 일', n.what);
-      show(slots[1], n.madeLabel || (data.solo ? '구현' : '만든 것'), n.made);
-      show(slots[2], '이유', n.why);
+      show(slots[0], L.what, n.what);
+      show(slots[1], n.madeLabel || (data.solo ? L.built : L.made), n.made);
+      show(slots[2], L.whyK, n.why);
     }
 
     scenarios.forEach((sc, s) => {

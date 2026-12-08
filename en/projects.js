@@ -93,8 +93,7 @@ const projects = [
       "Mistral AI"
     ],
     "role": "Deep-analysis agent / Planning & development",
-    "url": "../projects/hackathon/",
-    "detailLang": "ko"
+    "url": "../projects/hackathon/en/"
   },
   {
     "id": "admin",
@@ -118,7 +117,7 @@ const projects = [
     "id": "band",
     "category": "personal",
     "icon": "🎸",
-    "title": "WE ARE BAND · 42 BAND · 악사모",
+    "title": "WE ARE BAND · 42 BAND · Akssamo",
     "subtitle": "Sheet music, song picks & schedules for bands",
     "period": "Jul 2026 — Dec 2026",
     "description": "A website where band members suggest songs, share sheet music and videos, and check rehearsal schedules.",
@@ -129,8 +128,7 @@ const projects = [
       "Vercel"
     ],
     "role": "Web development · Deployment",
-    "url": "../projects/band/",
-    "detailLang": "ko"
+    "url": "../projects/band/en/"
   },
   {
     "id": "coupang",

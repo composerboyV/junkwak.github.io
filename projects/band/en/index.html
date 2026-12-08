@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="A website where band members suggest songs, share sheet music and videos, and check rehearsal schedules. 42 BAND and Akssamo each have their own space and share news on a common home page.">
+  <meta property="og:title" content="WE ARE BAND · 42 BAND · Akssamo | Junki Kwak">
+  <meta property="og:description" content="A website where band members suggest songs, share sheet music and videos, and check rehearsal schedules. 42 BAND and Akssamo each have their own space and share news on a common home page.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <title>WE ARE BAND · 42 BAND · Akssamo | Junki Kwak</title>
+  <link rel="alternate" hreflang="ko" href="https://composerboyv.github.io/junkwak.github.io/projects/band/">
+  <link rel="alternate" hreflang="en" href="https://composerboyv.github.io/junkwak.github.io/projects/band/en/">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../../project.css?v=20261208">
+  <link rel="stylesheet" href="../../../arch.css?v=20261124">
+  <script src="../../../arch.js?v=20261208" defer></script>
+  <script src="../../../project.js" defer></script>
+  <link rel="stylesheet" href="../../../architecture-viewer.css">
+  <script src="../../../architecture-viewer.js?v=20261208" defer></script>
+  <script data-goatcounter="https://junkwak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="case-brand" href="../../../en/" aria-label="Back to the start of Junki Kwak's portfolio">jk<span>.</span><span class="brand-name">Junki Kwak <small>곽준기</small></span></a>
+    <nav aria-label="Main menu"><a href="../../../en/#projects" aria-current="page">Projects</a><a href="../../../en/#about">About</a><a href="../../../en/#contact">Contact</a><span class="lang-switch" aria-label="Language"><span aria-current="true">EN</span><span aria-hidden="true">|</span><a class="lang-link" href="../" hreflang="ko" lang="ko">KR</a></span></nav>
+  </header>
+  <main id="main">
+    <div class="case-hero">
+      <a class="back-link" href="../../../en/#band"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-kicker"><span>PERSONAL</span><span>2026.07 — 2026.12</span></div>
+
+      <h1>WE ARE BAND <span class="case-h1-sub">42 BAND · Akssamo</span></h1>
+      <p class="case-headline">A band space for everything from picking songs to sharing sheet music and rehearsal schedules</p>
+      <p class="case-summary">A website where band members suggest songs, share sheet music and videos, and check rehearsal schedules. 42 BAND and Akssamo each have their own space and share news on a common home page.</p>
+      <dl class="case-highlights case-context"><div><dt>My part</dt><dd>Web development, deployment and operations. Project management and planning were done by a band member.</dd></div><div><dt>Collaboration</dt><dd>Another member sent the song management and archive features and the local Supabase and E2E setup as PRs; I merged them, fixed a song-deletion bug, and added tests that keep the two bands separate.</dd></div><div><dt>Status</dt><dd>In November 2026 the two bands were merged into one site; as of 2026.11.18 there were 12 approved memberships. The site was closed on 2026.12.06.</dd></div></dl>
+    </div>
+    <div class="case-layout">
+      <aside class="case-contents">
+        <nav aria-label="Project contents">
+          <p class="contents-label">Contents <span>CONTENTS</span></p>
+          <a href="#problem" aria-current="location"><span>01</span> Problem</a>
+          <a href="#decision"><span>02</span> Features</a>
+          <a href="#merge"><span>03</span> Merging two bands</a>
+          <a href="#architecture"><span>04</span> Architecture</a>
+          <a href="#timeline"><span>05</span> What changed along the way</a>
+          <a href="#result"><span>06</span> Results</a>
+          <a href="#evidence"><span>07</span> Evidence</a>
+        </nav>
+      </aside>
+      <article class="case-article" aria-label="How WE ARE BAND was built">
+        <section id="problem" class="case-section" aria-labelledby="problem-title">
+          <h2 id="problem-title"><span>01</span> Problem <small>PROBLEM</small></h2>
+          <p>The band talked only in a KakaoTalk group chat. Sheet-music files, links to songs to practice, talk about the next songs and rehearsal schedules all got mixed into one conversation and quickly scrolled out of sight.</p>
+          <p>The band wanted to share sheet music and songs, pick songs together, and leave messages through chat and a board, all in one place. The goal was not to replace KakaoTalk, but to make a space for more music talk.</p>
+          <figure class="case-photo"><img src="../../../assets/personal/drum-session.jpg" width="1365" height="2064" alt="Polaroid photo of me playing the drums" loading="lazy" decoding="async"><figcaption>I play drums in the band</figcaption></figure>
+        </section>
+        <section id="decision" class="case-section" aria-labelledby="decision-title">
+          <h2 id="decision-title"><span>02</span> Features <small>FEATURES</small></h2>
+          <div class="decision"><h3>In the order a band works: song picks → sheet music → videos → schedule</h3><p>In song picks, anyone can suggest a song and mark “I want to play this”. On the board, members upload sheet music by part (PDF or image) and can filter by part; practice and performance videos are sorted into recommended songs, performances, practice and practice songs. The schedule looks like Google Calendar with attendance checks, and public holidays show on the calendar too.</p></div>
+          <div class="device-showcase">
+            <h3>Public screens</h3>
+            <p>These screens are visible without logging in, and both bands use the same design. The shared home and schedule were captured after the merge (2026.11.18–24), and the videos page from 42 BAND before the merge (2026.11.17). Song picks, the sheet-music board and the photo album are members-only and not shown, and the footer with contact details was cropped out.</p>
+            <div class="device-grid device-grid-solo">
+              <div class="device-stack">
+                <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/ shared home</span></div><a href="../../../assets/band/hub.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the shared home screen in full size"><img src="../../../assets/band/hub.jpg" width="1200" height="750" alt="WE ARE BAND shared home with a purple banner, band shortcuts and intro cards for 42 BAND and Akssamo" loading="lazy" decoding="async"></a><figcaption>Shared home · introductions and shortcuts for both bands</figcaption></figure>
+                <div class="device-pair">
+                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/42band/schedule</span></div><a href="../../../assets/band/now-schedule.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 BAND schedule screen in full size"><img src="../../../assets/band/now-schedule.jpg" width="1200" height="683" alt="42 BAND schedule page with a mini calendar, performance/practice/other filters and a monthly calendar" loading="lazy" decoding="async"></a><figcaption>Schedule · type filters and a monthly calendar</figcaption></figure>
+                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/videos</span></div><a href="../../../assets/band/videos.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the video collection screen in full size"><img src="../../../assets/band/videos.jpg" width="1200" height="683" alt="42 BAND video collection sorted into practice songs, performance videos and more" loading="lazy" decoding="async"></a><figcaption>Videos · recommended, performance, practice and practice-song categories</figcaption></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="decision"><h3>Login and real-time features fitted to each band</h3><p>42 BAND uses Google login; for Akssamo I switched to phone number, nickname and password so members could join without an email address. Who's online uses Supabase Realtime, sheet-music and photo files use Supabase Storage, and the site was deployed on Vercel. The chat I added at first saw little use, so I removed it in August.</p></div>
+        </section>
+        <section id="merge" class="case-section" aria-labelledby="merge-title">
+          <h2 id="merge-title"><span>03</span> Merging two bands <small>MERGE</small></h2>
+          <div class="decision"><h3>Two bands, one site: WE ARE BAND</h3><p>The same code had been changed separately in two repositories, so I merged them into one. A single deployment uses band paths such as <code>/akssamo</code> and <code>/42band</code>, and member approval and admin rights are kept separate for each band. The first page is a shared home that gathers both bands' introductions, upcoming events, recent videos and a common news board.</p></div>
+          <div class="plan-docs">
+            <h3>Merge design documents</h3>
+            <p>I recorded each feature decision as a design document in the repository, and checked those decisions with E2E tests of the same name.</p>
+            <div class="plan-doc-grid">
+              <article class="plan-doc">
+                <header><code>docs/multi-band.md</code><span>2026.11.17</span></header>
+                <h4>Running several bands</h4>
+                <ul>
+                  <li>One deployment split into <code>/akssamo</code> and <code>/42band</code> paths; unknown band names return 404</li>
+                  <li>Accounts, nicknames and profile pictures are shared globally; approval, admin role and part are managed per band</li>
+                  <li>A common invite-code page, <code>/join</code>, so one account can join several bands</li>
+                  <li>Existing data goes to Akssamo; old 42 BAND data is not imported</li>
+                </ul>
+                <p class="plan-doc-check">Verified · <code>multi-band.spec.ts</code> sign-up and pages checked with local data for both bands</p>
+              </article>
+              <article class="plan-doc">
+                <header><code>docs/hub-home.md</code><span>2026.11.18</span></header>
+                <h4>Shared home</h4>
+                <ul>
+                  <li>Shows every band card whether or not you are logged in, adding only your own membership status</li>
+                  <li>6 upcoming events by Seoul date, 6 recent videos by the time they were added</li>
+                  <li>The news board is a space where both bands' members write</li>
+                  <li>One migration that only adds new tables and columns, leaving existing tables untouched</li>
+                </ul>
+                <p class="plan-doc-check">Verified · <code>hub-home.spec.ts</code> light and dark screens at 375px, and writing on the news board</p>
+              </article>
+            </div>
+          </div>
+          <div class="decision"><h3>Split the work with AI agents, then verified it myself</h3><p>I broke the merge into steps and handed them to Claude Code and Codex. I did not take the results on trust: before merging, I checked them again with type checks, builds and 24 Playwright E2E tests running on a local Supabase. Because database changes reach production as soon as they are merged into main, I kept the migrations additive — nothing deleted or changed.</p></div>
+        </section>
+
+        <section id="architecture" class="case-section" aria-labelledby="architecture-title">
+          <h2 id="architecture-title"><span>04</span> Architecture <small>ARCHITECTURE</small></h2>
+          <p>Band pages first check the band name in the URL (<code>/akssamo</code>, <code>/42band</code>). Requests that write posts, schedules or songs go through Next.js server actions and are saved to Supabase.</p>
+          <div class="ax">
+            <script type="application/json" class="ax-data">{"title":"WE ARE BAND system overview","sub":"One Next.js deployment serves two bands at /akssamo and /42band, and the data is stored per band in Supabase","solo":true,"columns":[{"label":"Screens","nodes":[{"id":"global","title":"Global pages","sub":"/ shared home · /login · /signup · /join · /me","path":"src/app/(global)/","what":"Shared pages for choosing a band, logging in, joining with an invite code, and managing the account and per-band profiles","made":"Google login and phone-number/password login sit on one screen, and logged-in users see only the bands they belong to","why":"So one account can join several bands"},{"id":"band","title":"Band pages","sub":"/[band]/home · songs · board · schedule · videos · gallery","path":"src/app/[band]/","what":"Song picks, the sheet-music board, schedules and attendance, videos and the photo album, under each band's address","made":"The band layout checks the band name in the URL first, and every server action is given the band name too","why":"So the two bands' posts and songs never mix"},{"id":"panel","title":"Who's-online panel","sub":"Supabase Realtime Presence","path":"src/components/SidePanel.tsx · src/components/PresenceTracker.tsx","what":"Shows the members and guests currently on this band's pages in a side panel","made":"Announces presence on a presence:online:<band id> channel so online users are split by band; guests get a random animal name. Logged-in users refresh their last-seen time every 45 seconds","why":"So visitors from the other band don't mix in, and you can see at a glance who is around"}]},{"label":"Next.js server","nodes":[{"id":"proxy","title":"Session-refresh proxy","sub":"Next.js 16 proxy.ts","path":"src/proxy.ts · src/lib/supabase/middleware.ts","what":"Refreshes the Supabase login cookie on every request except static files","made":"Moved to the Next.js 16 Proxy file convention; if the Supabase keys are missing it lets requests through so public pages still open","why":"So server components and actions always see the latest login state"},{"id":"guard","title":"Band check · member check","sub":"resolveBand · requireApprovedMember","path":"src/lib/band.ts · src/lib/auth.ts","what":"Looks up the band name from the URL in the database, and checks whether the user is an approved member or admin of that band","made":"Unknown band names return 404; members not yet approved see a notice to wait for approval","why":"To keep member approval separate for each band"},{"id":"signup","title":"Invite-code sign-up","sub":"requestSignup · joinBand","path":"src/app/(global)/signup/ · src/app/(global)/join/","what":"Creates a phone-number account with a one-time invite code from an admin, or applies to another band with an existing account","made":"Takes sign-up requests via invite code, and rolls back to the starting state if anything fails midway","why":"So only invited people can join, even without SMS verification"},{"id":"songs","title":"Song picks","sub":"Candidate → scheduled → done · rejected","path":"src/app/[band]/songs/actions.ts · src/lib/song-management.ts","what":"Members suggest songs as candidates and collect 'I want to play this' votes; admins then attach them to a performance","made":"Moves songs through the candidate, scheduled and done stages, and warns when a performance goes over its song limit. The song management and archive features were merged from a PR sent by a band member","why":"So talk about the next songs doesn't get buried in the group chat"},{"id":"content","title":"Board · schedule · videos","sub":"board · schedule · videos server actions","path":"src/app/[band]/board/actions.ts · src/app/[band]/schedule/actions.ts · src/app/[band]/videos/actions.ts","what":"Saves sheet-music posts by part, rehearsal and performance schedules with attendance, and the YouTube video collection","made":"Only admins can post notices; deleting a post also cleans up its files in Storage; only the 11-character video ID is kept from YouTube URLs","why":"To gather sheet music, schedules and videos in one place, in the order a band works"},{"id":"admin","title":"Admin page","sub":"/[band]/admin","path":"src/app/[band]/admin/actions.ts","what":"Issuing invite codes, approving sign-ups, active status, appointing admins, titles, and picking featured videos for the home page","made":"Gathered member management into one admin page per band, where admins also pick the featured videos for the home page","why":"So each band manages its own members"}]},{"label":"Supabase","nodes":[{"id":"auth","title":"Supabase Auth","sub":"Google OAuth · phone-number login","path":"src/app/(global)/auth/callback/route.ts","what":"Handles Google login and phone-number/password login","made":"After Google login it records the profile and login history, and sends users without a band to /join","why":"So members can join without an email address"},{"id":"db","title":"PostgreSQL","sub":"Bands · memberships · schedules · posts · songs","path":"supabase/migrations/","what":"Stores bands, per-band memberships, schedules, videos, posts, photos and songs, with their comments, links and votes","made":"Accounts and nicknames are global; approval, admin role, part and active status live in the per-band membership. Existing data was moved to Akssamo","why":"So one account can have different roles in the two bands"},{"id":"storage","title":"Storage","sub":"Sheet music · photos · profile pictures","path":"src/app/[band]/board/PostForm.tsx","what":"Stores sheet-music PDFs and images, the photo album and profile pictures","made":"Deleting a post or photo also removes its files","why":"So sheet music and photos show right next to the post"}]},{"label":"Deployment · testing","nodes":[{"id":"vercel","title":"Vercel","sub":"Seoul region (icn1)","path":"vercel.json · DEPLOY.md","what":"Runs the Next.js app with its server features","made":"Pinned to the Seoul region, with the deployment steps written down","why":"Because the members use the site in Korea"},{"id":"e2e","title":"E2E tests","sub":"GitHub Actions · local Supabase · Playwright","path":".github/workflows/e2e.yml · scripts/e2e.mjs · tests/e2e/","what":"On every push to main and every PR, starts a local Supabase and checks sign-up, posting and both bands' pages in a browser","made":"A band member added the local Supabase and E2E setup by PR; I added the two-band tests on top","why":"To re-check against a real database whenever features change"}]}],"edges":[{"from":"global","to":"proxy","label":"Request"},{"from":"band","to":"proxy","label":"Request"},{"from":"proxy","to":"auth","label":"Refresh the cookie session"},{"from":"global","to":"auth","label":"Google OAuth · password login"},{"from":"global","to":"signup","label":"Server action"},{"from":"band","to":"guard","label":"Band name (slug)"},{"from":"guard","to":"songs","label":"After the approved-member check"},{"from":"guard","to":"content","label":"After the approved-member check"},{"from":"guard","to":"admin","label":"After the admin check"},{"from":"signup","to":"db","label":"Save account · membership"},{"from":"songs","to":"db","label":"Save"},{"from":"content","to":"db","label":"Save"},{"from":"admin","to":"db","label":"Approve members · appoint admins"},{"from":"band","to":"storage","label":"Upload sheet music · photos","dashed":true},{"from":"vercel","to":"proxy","label":"Deploy","dashed":true},{"from":"e2e","to":"band","label":"Check pages with a local DB","dashed":true},{"from":"panel","to":"db","label":"Last seen (every 45 s)"}],"scenarios":[{"name":"Example: suggest a song → vote → add it to a performance","input":"On /akssamo/songs: 'Sample song A' · reference link https://www.youtube.com/watch?v=aaaaaaaaaaa · voting closes 2026-12-01","steps":[{"node":"band","title":"Song suggestion form","in":"Title · 1 link · deadline","out":"proposeSong('akssamo', input)"},{"node":"guard","title":"Check band and member","in":"slug 'akssamo'","out":"Continues if the band exists and the user is an approved member"},{"node":"songs","title":"Clean up the input","in":"Title · link · deadline","out":"Request to save the song and its reference link"},{"node":"db","title":"Save","in":"1 song candidate","out":"Shown in the song list with the status 'candidate'"},{"node":"songs","title":"Press 'I want to play this'","in":"toggleSongVote(entryId)","out":"Counts the vote if the song is a candidate and before the deadline; pressing again cancels it"},{"node":"songs","title":"Admin attaches it to a performance","in":"transitionSongEntry(entryId, 'scheduled', performance id)","out":"Candidate → scheduled. For a rehearsal: 'Scheduled songs can only be attached to performances.'"},{"node":"songs","title":"Song limit warning","in":"Number of scheduled·completed songs for the performance, max_song_count","out":"capacityWarning { current, maximum, overLimit }"}]},{"name":"Example: upload a sheet-music PDF for one part","input":"On /akssamo/board: part 'Drums' · title 'Sample song A, drum part' · 1 file example.pdf","steps":[{"node":"band","title":"Pick a file","in":"accept: PDF·images","out":"Classified as kind 'pdf'"},{"node":"storage","title":"Upload to Storage","in":"Sheet-music file example.pdf","out":"Address of the saved file"},{"node":"content","title":"Request to save the post","in":"addPost('akssamo', { part, title, content, files })","out":"If there is neither content nor a file: 'Please add some content or a file.' / notices are admin-only"},{"node":"db","title":"Save","in":"Post (part 'Drums', title) + attachment info","out":"Redraws /akssamo/board → view by part filter"}]}]}</script>
+            <noscript><p>Turn on JavaScript to see the diagram.</p></noscript>
+          </div>
+        </section>
+        <section id="timeline" class="case-section" aria-labelledby="timeline-title">
+          <h2 id="timeline-title"><span>05</span> What changed along the way <small>TIMELINE</small></h2>
+          <p>I built and deployed 42 BAND in five days, then moved the same structure to the second band, Akssamo, and kept improving it until early August. For Akssamo I built phone-number sign-up so members could join without email, and took the little-used chat out of the menu and then out of the code. In November I merged the two sites into one, and in December I closed the site because use had dropped. The table is based on the commit history of both repositories.</p>
+          <div class="incident-table-wrap">
+            <table class="incident-table">
+              <thead><tr><th scope="col">Date</th><th scope="col">What I did</th><th scope="col">Site</th></tr></thead>
+              <tbody>
+                <tr><td>07.06 – 10</td><td>First version: Google login and member approval, schedules and attendance, video collection and categories, sheet music attached by part, song picks (“I want to play this”), real-time chat</td><td>42 BAND</td></tr>
+                <tr><td>07.10</td><td>Moved to the second band and deployed; phone-number sign-up without email</td><td>Akssamo</td></tr>
+                <tr><td>07.13 – 20</td><td>Song picks sorted by votes and by closing soon, the “sheet-music board” with inline sheet viewing, chat removed from the menu</td><td>Akssamo</td></tr>
+                <tr><td>07.31</td><td>Merged the song management and archive features a band member sent as a PR, and fixed a song-deletion bug</td><td>Akssamo</td></tr>
+                <tr><td>08.04</td><td>Cleaned up the chat and notification code and tables</td><td>Akssamo</td></tr>
+                <tr><td>11.17</td><td>Cleared the backlog of PRs and issues: invite-code sign-up, local Supabase E2E and CI, privacy policy</td><td>Akssamo</td></tr>
+                <tr><td>11.17 – 18</td><td>Merged the two bands into one site with a shared home; old 42 BAND addresses now lead to the new site</td><td>WE ARE BAND</td></tr>
+                <tr><td>12.06</td><td>Closed the site because use had dropped (code and records kept)</td><td>WE ARE BAND</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="result" class="case-section" aria-labelledby="result-title">
+          <h2 id="result-title"><span>06</span> Results <small>RESULT</small></h2>
+          <p>On 2026.11.17–18 I merged the two sites into one, WE ARE BAND, so a change in one repository now reaches both bands. Sign-up is only possible with an invite code created by an admin, and member approval and admin rights are managed per band.</p>
+          <p>GitHub Actions runs E2E tests on a local Supabase, so everything from sign-up to posting is checked again whenever the code changes. As of 2026.11.18 there were 12 approved memberships across the two bands.</p>
+          <p>Still, having to open a separate website was a hassle for members who don't use computers much, and as schedules and files went back to the familiar KakaoTalk, use dropped. So I closed the site on 2026.12.06. The project taught me to look first at the tools and habits people already have, before the features.</p>
+        </section>
+        <section id="evidence" class="case-section" aria-labelledby="evidence-title">
+          <h2 id="evidence-title"><span>07</span> Evidence <small>EVIDENCE</small></h2>
+          <dl class="evidence-details">
+            <div><dt>Stack</dt><dd>Next.js 16 · React 19 · TypeScript · Supabase (PostgreSQL · Auth · Storage · Realtime) · Vercel · Playwright E2E · GitHub Actions</dd></div>
+            <div><dt>Records</dt><dd>Commit history of both repositories (42 BAND: 57; Akssamo / WE ARE BAND: 55, of which 25 were the November merge), PRs #11–#17, and public screens from 2026.11.17–18. The repositories are private.</dd></div>
+          </dl>
+        </section>
+      </article>
+    </div>
+    <div class="case-next">
+      <a class="back-link" href="../../../en/#band">← All projects</a>
+      <a class="next-link" href="../../mirai/en/"><span>Next project</span><strong>42 Asia Hackathon 2026 in Tokyo <span aria-hidden="true">↗</span></strong></a>
+    </div>
+  </main>
+  <footer class="site-footer"><span>© 2026 JUNKI KWAK</span><span>PROJECT NOTES</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
