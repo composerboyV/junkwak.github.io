@@ -58,7 +58,8 @@
 .m-shot-wide { grid-column: 1 / -1; }
 .m-shot a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .15s; }
 .m-shot a:hover { border-color: var(--purple); }
-.m-shot img { display: block; width: 100%; height: auto; }
+.m-shot img, .m-shot video { display: block; width: 100%; height: auto; }
+.m-shot-video { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #13121a; }
 .m-shot figcaption { margin-top: 10px; color: var(--muted); font-size: 13.5px; }
 .m-shot em { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #f0eef3; font-size: 12px; font-style: normal; }
 
