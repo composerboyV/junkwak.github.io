@@ -10,7 +10,7 @@ const projects = [
     "award": "Tokyo · 3rd place",
     "subtitle": "팀 Mirai 未来 · AI 에이전트 4종",
     "period": "2026.11.09 — 11.11 · 42시간",
-    "description": "주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석을 지원하는 AI 에이전트입니다.",
+    "description": "주일 프랑스상공회의소(CCIFJ)의 회원과 직원을 위한 AI 에이전트입니다. 회원 질문에는 자료 출처를 붙여 답하고, 직원에게는 기업 소개 후보와 회원 수요를 정리해 보여줍니다.",
     "tags": [
       "AI Agent",
       "LLM",
@@ -82,7 +82,7 @@ const projects = [
     "title": "BidScope · 나라장터 입찰 검토 에이전트",
     "subtitle": "공공입찰 RFP 검토 · 분야별 AI 에이전트",
     "period": "2026.09 — 2026.10",
-    "description": "나라장터 입찰공고의 조건을 회사 자료와 대조하는 AI 에이전트입니다. 조건마다 공고 원문과 회사 근거를 같이 보여 줍니다.",
+    "description": "공공입찰의 참가 조건을 회사 자료와 대조하는 AI 에이전트입니다. 나라장터 공고와 제안요청서에서 조건을 뽑아 회사의 실적·인력·기술 자료와 비교하고, 조건마다 원문 인용을 함께 보여줍니다.",
     "tags": [
       "Python",
       "FastAPI",
@@ -116,7 +116,7 @@ const projects = [
     "title": "WE ARE BAND · 42 BAND · 악사모",
     "subtitle": "밴드 악보·곡 선정·일정 공유",
     "period": "2026.07 — 2026.12",
-    "description": "밴드 멤버들이 곡을 제안하고, 악보와 영상을 나누며, 합주 일정을 확인하는 웹사이트입니다.",
+    "description": "밴드 멤버들이 곡을 제안하고 악보·영상을 올리며 합주 일정을 확인하던 웹사이트입니다.",
     "tags": [
       "Next.js",
       "Supabase",

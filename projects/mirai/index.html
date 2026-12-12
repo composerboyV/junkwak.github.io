@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석을 지원하는 AI 에이전트입니다.">
+  <meta name="description" content="주일 프랑스상공회의소(CCIFJ) 회원의 질문에 자료 출처를 붙여 답하고, 직원에게 기업 소개 후보와 회원 수요를 정리해 주는 AI 에이전트입니다.">
   <meta property="og:title" content="42 Asia Hackathon 2026 in Tokyo 3위 (팀 Mirai) | 곽준기 포트폴리오">
-  <meta property="og:description" content="주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석을 지원하는 AI 에이전트입니다.">
+  <meta property="og:description" content="주일 프랑스상공회의소(CCIFJ) 회원의 질문에 자료 출처를 붙여 답하고, 직원에게 기업 소개 후보와 회원 수요를 정리해 주는 AI 에이전트입니다.">
   <meta property="og:image" content="https://composerboyv.github.io/junkwak.github.io/assets/hackathon-tokyo/event-logo.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ko_KR">
@@ -41,7 +41,7 @@
           <h1 id="m-title"><span lang="en">42 Asia Hackathon</span><span class="m-h1-sub" lang="en">2026 in Tokyo</span></h1>
           <p class="m-team"><small>TEAM</small><strong lang="en">Mirai</strong><span class="m-kanji" lang="ja">未来</span></p>
           <p class="m-award">The CCIFJ Challenge <strong>3위</strong> <span>· ¥50,000</span></p>
-          <p class="m-lead">주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석을 지원하는 AI 에이전트입니다. 답변에 출처를 함께 보여주며, 회원이나 기업에 보낼 내용은 직원이 확인하고 승인합니다.</p>
+          <p class="m-lead">Mirai는 주일 프랑스상공회의소(CCIFJ) 회원의 질문에 자료 출처를 붙여 답하고, 목표와 관심사에 맞는 행사·서비스를 추천합니다. 직원에게는 소개 요청에 맞는 기업 후보와 그 근거, 회원들의 서비스 수요를 정리해 보여줍니다. 기업에 보낼 제안은 직원이 검토하고 승인합니다.</p>
           <div class="m-actions">
             <a class="m-btn m-btn-primary" href="../../assets/hackathon-tokyo/mirai-pitch.pdf" target="_blank" rel="noopener noreferrer">발표 자료 보기 (PDF) <span aria-hidden="true">↗</span></a>
             <a class="m-btn" href="#screens-title">시연 영상 보기 ↓</a>
@@ -72,12 +72,12 @@
     </section>
 
     <section class="m-section" aria-labelledby="approach-title">
-      <h2 id="approach-title" class="m-h2"><span>01</span>CCIFJ의 회원 서비스 조사</h2>
-      <p class="m-text">에이전트를 만들기 전에 CCIFJ의 사이트와 서비스, 행사 구성을 먼저 살폈습니다. 회원 네트워크를 활용할 수 있도록 상담·행사 추천·기업 연결·수요 분석을 맡는 네 에이전트를 설계했습니다. 데모에서는 CCIFJ 웹사이트를 리버스 엔지니어링해 저장본을 만들고, 여기에 Mirai를 연결해 Azure에 배포했습니다.</p>
+      <h2 id="approach-title" class="m-h2"><span>01</span>CCIFJ 사이트 조사와 데모 제작</h2>
+      <p class="m-text">먼저 CCIFJ 사이트에서 회원 서비스 안내와 행사 정보를 읽었습니다. 이를 바탕으로 회원 상담, 행사·서비스 추천, 기업 소개 후보 정리, 회원 수요 분석을 에이전트 네 개가 하나씩 맡도록 역할을 나눴습니다. 데모에서는 CCIFJ 웹사이트를 리버스 엔지니어링해 저장본을 만들고, 여기에 Mirai 질문창과 회원 화면을 붙여 Azure에 배포했습니다.</p>
       <ol class="m-steps">
-        <li><span class="m-step-k">조사</span><strong>회원 서비스 파악</strong><p>CCIFJ 사이트의 서비스와 행사 구성 확인</p></li>
-        <li><span class="m-step-k">설계</span><strong>회원 상담과 직원 검토</strong><p>상담·추천·매칭·수요 분석 연결</p></li>
-        <li><span class="m-step-k">배포</span><strong>CCIFJ 사이트 저장본</strong><p>웹사이트를 리버스 엔지니어링해 저장본을 만들고 Mirai와 함께 Azure에 배포</p></li>
+        <li><span class="m-step-k">조사</span><strong>서비스 안내와 행사 정보</strong><p>CCIFJ 사이트에서 회원 서비스와 행사 구성을 조사</p></li>
+        <li><span class="m-step-k">설계</span><strong>회원용·직원용 에이전트</strong><p>회원용 2개(상담·추천), 직원용 2개(기업 소개·수요 분석)로 구성</p></li>
+        <li><span class="m-step-k">배포</span><strong>CCIFJ 사이트 저장본</strong><p>리버스 엔지니어링한 저장본에 Mirai 화면을 추가해 Azure에 배포</p></li>
       </ol>
     </section>
 
@@ -87,29 +87,29 @@
         <article class="m-agent">
           <p class="m-agent-no">A1 <span>방문자 · 회원</span></p>
           <h3 lang="en">Multilingual Concierge</h3>
-          <p class="m-agent-ko">RAG로 CCIFJ 자료를 찾아 여러 언어로 답하는 상담 에이전트</p>
-          <p>답마다 출처 번호와 출처 목록을 붙여, 읽는 사람이 근거를 직접 확인할 수 있습니다.</p>
+          <p class="m-agent-ko">CCIFJ 자료를 찾아 답하는 다국어 상담</p>
+          <p>방문자와 회원의 질문에 RAG로 CCIFJ 자료를 찾아 여러 언어로 답합니다. 답변마다 출처 번호와 참고 자료 목록이 함께 붙습니다.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A2 <span>회원</span></p>
           <h3 lang="en">Personal Membership Manager</h3>
           <p class="m-agent-ko">회원별 행사·서비스 추천</p>
-          <p>새 회원에게 목표와 관심사를 묻고, 맞는 행사·서비스를 추천하면서 왜 맞는지도 설명합니다.</p>
+          <p>새 회원에게 목표와 관심사를 묻고, 그 답에 맞는 행사·서비스를 추천합니다. 추천마다 어떤 목표나 관심사를 보고 골랐는지도 함께 설명합니다.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A3 <span>직원</span></p>
           <h3 lang="en">Evidence-based B2B Matching</h3>
-          <p class="m-agent-ko">근거 기반 B2B 매칭</p>
-          <p>소개 요청에 맞는 후보 기업과 조건별 근거를 정리합니다. 후보와 근거는 직원이 검토한 뒤 승인합니다.</p>
+          <p class="m-agent-ko">기업 소개 후보와 조건별 근거</p>
+          <p>기업 소개 요청이 들어오면 후보 기업을 고르고, 요청한 조건마다 근거를 붙여 보여줍니다. 직원은 이 후보와 근거를 확인한 뒤 제안을 승인합니다.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A4 <span>직원 · 운영</span></p>
           <h3 lang="en">Demand Insight</h3>
-          <p class="m-agent-ko">회원 상담·추천·매칭 데이터를 모아 수요를 보여주는 에이전트</p>
-          <p>앞의 세 에이전트에서 모인 데이터로 회원이 원하는 것, 수요가 큰 서비스, 필요한 연결을 보여줍니다.</p>
+          <p class="m-agent-ko">직원용 회원 수요 요약</p>
+          <p>A1 상담, A2 추천, A3 매칭에서 쌓인 데이터를 모아, 어떤 서비스의 수요가 큰지와 어떤 기업 연결이 필요한지를 직원에게 보여줍니다.</p>
         </article>
       </div>
-      <p class="m-flow"><span>회원 상담</span><i aria-hidden="true"></i><span>직원 검토</span><i aria-hidden="true"></i><span>승인</span> 상담·추천·매칭에서 모은 데이터를 수요 분석에 활용합니다.</p>
+      <p class="m-flow"><span>기업 소개 요청</span><i aria-hidden="true"></i><span>후보·근거 검토</span><i aria-hidden="true"></i><span>제안 승인</span> 직원이 승인하지 않은 제안은 기업으로 나가지 않습니다.</p>
     </section>
 
     <section class="m-section" aria-labelledby="screens-title">

@@ -10,7 +10,7 @@ const projects = [
     "award": "Tokyo · 3rd place",
     "subtitle": "Team Mirai 未来 · 4 AI agents",
     "period": "Nov 9 — 11, 2026 · 42 hours",
-    "description": "AI agents for member inquiries, event recommendations, business matching and member demand analysis at the French Chamber of Commerce and Industry in Japan (CCIFJ).",
+    "description": "AI agents for CCIFJ members and staff: sourced multilingual Q&A for members, plus evidence-backed B2B matching and demand summaries for staff.",
     "tags": [
       "AI Agent",
       "LLM",
@@ -85,7 +85,7 @@ const projects = [
     "title": "BidScope · Public tender review agent",
     "subtitle": "Public tender RFP review · Specialized AI agents",
     "period": "Sep 2026 — Oct 2026",
-    "description": "An AI agent that compares requirements in notices from Korea's national procurement portal with company records. Each requirement is shown alongside the original notice text and supporting company records.",
+    "description": "An AI agent that compares public tender conditions from Korea's national procurement portal with company records, pairing each condition with its exact source quote.",
     "tags": [
       "Python",
       "FastAPI",
@@ -120,7 +120,7 @@ const projects = [
     "title": "WE ARE BAND · 42 BAND · Akssamo",
     "subtitle": "Sheet music, song picks & schedules for bands",
     "period": "Jul 2026 — Dec 2026",
-    "description": "A website where band members suggest songs, share sheet music and videos, and check rehearsal schedules.",
+    "description": "A website where band members suggested songs, uploaded sheet music and videos, and checked rehearsal schedules.",
     "tags": [
       "Next.js",
       "Supabase",

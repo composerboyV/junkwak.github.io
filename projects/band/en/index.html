@@ -80,11 +80,12 @@
               </div>
             </div>
           </div>
-          <div class="decision"><h3>Login options and live member presence</h3><p>42 BAND uses Google login; for Akssamo I switched to phone number, nickname and password so members could join without an email address. The online-members panel uses Supabase Realtime, sheet-music and photo files use Supabase Storage, and the site was deployed on Vercel. The chat I added at first saw little use, so I removed it in August.</p></div>
+          <div class="decision"><h3>Login options per band</h3><p>42 BAND used Google login, while Akssamo got phone-number, nickname and password sign-up so members could join without email.</p></div>
+          <div class="decision"><h3>Live presence, storage &amp; deployment</h3><p>Online members were shown via Supabase Realtime, sheet music and photos were stored in Supabase Storage, and the site ran on Vercel.</p></div>
         </section>
         <section id="merge" class="case-section" aria-labelledby="merge-title">
           <h2 id="merge-title"><span>03</span> Merging two bands <small>MERGE</small></h2>
-          <div class="decision"><h3>Two bands, one site: WE ARE BAND</h3><p>The same code had been changed separately in two repositories, so I merged them into one. A single deployment uses band paths such as <code>/akssamo</code> and <code>/42band</code>, and member approval and admin rights are kept separate for each band. The first page is a shared home that gathers both bands' introductions, upcoming events, recent videos and a common news board.</p></div>
+          <div class="decision"><h3>Two bands, one site: WE ARE BAND</h3><p>Instead of editing the same code separately in two repositories, I merged them into one repository and deployment. Each band got its own path (<code>/akssamo</code> and <code>/42band</code>) with separate member approval and admin roles.</p><p>The shared home brought together both bands' introductions, upcoming schedules, recent videos and a common news board.</p></div>
           <div class="plan-docs">
             <h3>Merge design documents</h3>
             <p>I recorded each feature decision as a design document in the repository, and checked those decisions with E2E tests of the same name.</p>
@@ -113,7 +114,7 @@
               </article>
             </div>
           </div>
-          <div class="decision"><h3>Split the work with AI agents, then verified it myself</h3><p>I broke the merge into steps and handed them to Claude Code and Codex. Before merging, I ran type checks, builds and 24 Playwright E2E tests against a local Supabase instance. Because database changes reach production as soon as they are merged into main, I used migrations that only added tables and columns.</p></div>
+          <div class="decision"><h3>Testing AI-assisted changes before merge</h3><p>I split the merge work across Claude Code and Codex. Before merging, every change went through type checks, builds and 24 Playwright E2E tests against a local Supabase instance.</p><p>Because database changes hit production immediately on merge to main, I wrote additive-only migrations that added new tables and columns without deleting or altering existing ones.</p></div>
         </section>
 
         <section id="architecture" class="case-section" aria-labelledby="architecture-title">
@@ -145,9 +146,9 @@
         </section>
         <section id="result" class="case-section" aria-labelledby="result-title">
           <h2 id="result-title"><span>06</span> Results <small>RESULT</small></h2>
-          <p>On 2026.11.17–18 I merged the two sites into one, WE ARE BAND, so a change in one repository reached both bands. Sign-up required an invite code created by an admin, and member approval and admin rights were managed per band.</p>
-          <p>GitHub Actions ran E2E tests on a local Supabase instance, checking everything from sign-up to posting whenever the code changed. As of 2026.11.18 there were 12 approved memberships across the two bands.</p>
-          <p>Still, having to open a separate website was a hassle for members who don't use computers much, and as schedules and files went back to KakaoTalk, use dropped. I closed the site on 2026.12.06.</p>
+          <p>After merging on 2026.11.17–18, a single repository update deployed to both bands. Sign-up required an admin-issued invite code, and approval and admin rights stayed separate per band. As of 2026.11.18, there were 12 approved memberships across the two bands.</p>
+          <p>On every push to main and every PR, GitHub Actions started a local Supabase instance and ran E2E checks automatically.</p>
+          <p>For members who rarely used a computer, opening a separate website for schedules and sheet music proved inconvenient. Sharing moved back to KakaoTalk, usage dropped, and I closed the site on 2026.12.06.</p>
         </section>
         <section id="evidence" class="case-section" aria-labelledby="evidence-title">
           <h2 id="evidence-title"><span>07</span> Evidence <small>EVIDENCE</small></h2>
