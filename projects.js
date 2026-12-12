@@ -8,9 +8,9 @@ const projects = [
     "appIconAlt": "42 Asia Hackathon 2026 in Tokyo 로고",
     "title": "42 Asia Hackathon 2026 in Tokyo",
     "award": "Tokyo · 3rd place",
-    "subtitle": "팀 Mirai 未来 · AI-agent 4종류",
+    "subtitle": "팀 Mirai 未来 · AI 에이전트 4종",
     "period": "2026.11.09 — 11.11 · 42시간",
-    "description": "주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석 등으로 직원을 돕고, 가입 기관과 회원들의 활동을 돕는 AI 에이전트입니다.",
+    "description": "주일 프랑스상공회의소(CCIFJ)의 회원 상담, 행사 추천, 기업 연결, 회원 수요 분석을 지원하는 AI 에이전트입니다.",
     "tags": [
       "AI Agent",
       "LLM",
@@ -82,7 +82,7 @@ const projects = [
     "title": "BidScope · 나라장터 입찰 검토 에이전트",
     "subtitle": "공공입찰 RFP 검토 · 분야별 AI 에이전트",
     "period": "2026.09 — 2026.10",
-    "description": "담당자 대신 나라장터 입찰공고를 읽고, 입찰 조건이 우리 회사와 맞는지 매칭해 주는 AI 에이전트입니다. 조건마다 공고 원문과 회사 근거를 같이 보여 줍니다.",
+    "description": "나라장터 입찰공고의 조건을 회사 자료와 대조하는 AI 에이전트입니다. 조건마다 공고 원문과 회사 근거를 같이 보여 줍니다.",
     "tags": [
       "Python",
       "FastAPI",
@@ -99,7 +99,7 @@ const projects = [
     "title": "서비스별 관리자 웹",
     "subtitle": "스툴케어 · 피칼스캐너 · 피칼스캐너-M",
     "period": "2026.03 — 2026.11",
-    "description": "세 서비스의 운영자와 의료진이 사용자 기록과 검사 사진을 다루는 관리자 웹입니다. 관리자 확인과 조회 범위를 서버에서 통제하는 데 중점을 뒀습니다.",
+    "description": "세 서비스의 운영자와 의료진이 사용자 기록과 검사 사진을 다루는 관리자 웹입니다. 서버에서 관리자 권한을 확인하고 조회 범위를 제한했습니다.",
     "tags": [
       "React",
       "Next.js",

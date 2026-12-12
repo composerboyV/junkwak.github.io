@@ -10,7 +10,7 @@ const projects = [
     "award": "Tokyo · 3rd place",
     "subtitle": "Team Mirai 未来 · 4 AI agents",
     "period": "Nov 9 — 11, 2026 · 42 hours",
-    "description": "AI agents for the French Chamber of Commerce and Industry in Japan (CCIFJ). They support staff with member inquiries, event recommendations, business matching and member-demand analysis, and help member organizations and members with their activities.",
+    "description": "AI agents for member inquiries, event recommendations, business matching and member demand analysis at the French Chamber of Commerce and Industry in Japan (CCIFJ).",
     "tags": [
       "AI Agent",
       "LLM",
@@ -83,9 +83,9 @@ const projects = [
     "category": "ai",
     "icon": "📑",
     "title": "BidScope · Public tender review agent",
-    "subtitle": "Public tender RFP review · AI agents by field",
+    "subtitle": "Public tender RFP review · Specialized AI agents",
     "period": "Sep 2026 — Oct 2026",
-    "description": "An AI agent that reads public tender notices on Korea's national procurement portal for you and checks whether each condition matches your company. Every condition is shown with the original notice text and the company's evidence side by side.",
+    "description": "An AI agent that compares requirements in notices from Korea's national procurement portal with company records. Each requirement is shown alongside the original notice text and supporting company records.",
     "tags": [
       "Python",
       "FastAPI",
@@ -99,17 +99,17 @@ const projects = [
     "id": "admin",
     "category": "work",
     "icon": "🖥️",
-    "title": "Admin web for each service",
+    "title": "Admin tools for each service",
     "subtitle": "Stool Care · Fecal Scanner · Fecal Scanner-M",
     "period": "Mar 2026 — Nov 2026",
-    "description": "Admin web tools where operators and clinicians of the three services work with user records and test photos. The focus was on checking admin access and limiting what each person can see on the server side.",
+    "description": "Web tools for operators and clinicians to review user records and test photos across three services. I implemented server-side admin checks and access restrictions.",
     "tags": [
       "React",
       "Next.js",
       "NestJS",
       "Firebase"
     ],
-    "role": "Admin web / Access control",
+    "role": "Admin tools / Access control",
     "url": "../projects/admin/",
     "detailLang": "ko"
   },
@@ -135,7 +135,7 @@ const projects = [
     "category": "personal",
     "icon": "🚚",
     "title": "Coupang Order Viewer",
-    "subtitle": "Desktop tool built on order emails",
+    "subtitle": "Desktop tool for reading order emails",
     "period": "May 2026 — Jun 2026",
     "description": "A Windows app that gathers order and shipping details from Coupang order emails so you can review them and save them to Excel.",
     "tags": [
@@ -173,7 +173,7 @@ const projects = [
     "title": "3D graphics in C",
     "subtitle": "2D → 3D raycasting",
     "period": "Mar 2025 — Apr 2025",
-    "description": "A raycasting program that shows a 2D map as a first-person 3D view. You can move around the map and turn your view.",
+    "description": "A raycasting program that shows a 2D map as a first-person 3D view. You can move around the map and rotate the camera.",
     "tags": [
       "C",
       "MiniLibX",

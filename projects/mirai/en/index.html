@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="AI agents for the French Chamber of Commerce and Industry in Japan (CCIFJ) that support staff with member inquiries, event recommendations, business matching and member-demand analysis, and help member organizations and members with their activities.">
+  <meta name="description" content="AI agents for member inquiries, event recommendations, business matching and member demand analysis at the French Chamber of Commerce and Industry in Japan (CCIFJ).">
   <meta property="og:title" content="42 Asia Hackathon 2026 in Tokyo, 3rd place (Team Mirai) | Junki Kwak">
-  <meta property="og:description" content="AI agents for the French Chamber of Commerce and Industry in Japan (CCIFJ) that support staff with member inquiries, event recommendations, business matching and member-demand analysis, and help member organizations and members with their activities.">
+  <meta property="og:description" content="AI agents for member inquiries, event recommendations, business matching and member demand analysis at the French Chamber of Commerce and Industry in Japan (CCIFJ).">
   <meta property="og:image" content="https://composerboyv.github.io/junkwak.github.io/assets/hackathon-tokyo/event-logo.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
@@ -41,7 +41,7 @@
           <h1 id="m-title"><span>42 Asia Hackathon</span><span class="m-h1-sub">2026 in Tokyo</span></h1>
           <p class="m-team"><small>TEAM</small><strong>Mirai</strong><span class="m-kanji" lang="ja">未来</span></p>
           <p class="m-award">The CCIFJ Challenge <strong>3rd place</strong> <span>· ¥50,000</span></p>
-          <p class="m-lead">AI agents for the French Chamber of Commerce and Industry in Japan (CCIFJ). They support staff with member inquiries, event recommendations, business connections and member-demand analysis, and help member organizations and members with their activities. Answers come with their sources, and anything sent to members or companies is checked and approved by staff first.</p>
+          <p class="m-lead">AI agents for the French Chamber of Commerce and Industry in Japan (CCIFJ). They handle member inquiries, recommend events, suggest business connections and summarize member demand for staff. Answers come with their sources, and anything sent to members or companies is checked and approved by staff first.</p>
           <p class="m-meta-note">The hackathon demo site has been made private while follow-up work continues.</p>
         </div>
         <figure class="m-hero-shot m-hero-team">
@@ -68,12 +68,12 @@
     </section>
 
     <section class="m-section" aria-labelledby="approach-title">
-      <h2 id="approach-title" class="m-h2"><span>01</span>CCIFJ first, agents second</h2>
-      <p class="m-text">Before building any agents, our team read through CCIFJ's website, services and events. We saw its member network as its biggest asset, and designed four agents that form one flow, from a member's question to the staff's next decision. To show them working on the real site, we studied the company website through reverse engineering, worked out how its system fits together, brought it over and deployed on top of it.</p>
+      <h2 id="approach-title" class="m-h2"><span>01</span>Understanding CCIFJ's member services</h2>
+      <p class="m-text">Before building any agents, we reviewed CCIFJ's website, services and events. We designed four agents for member inquiries, recommendations, business matching and demand analysis. For the demo, we reverse-engineered CCIFJ's website, added Mirai to a saved copy, and deployed it on Azure.</p>
       <ol class="m-steps">
-        <li><span class="m-step-k">Understand</span><strong>The biggest asset is the network</strong><p>Read the site, services and events first, then redefine the problem</p></li>
-        <li><span class="m-step-k">Design</span><strong>Member → staff → next decision</strong><p>Four agents connected in one flow</p></li>
-        <li><span class="m-step-k">Deploy</span><strong>On top of the real site</strong><p>Studied the company website through reverse engineering, brought it over and deployed it on Azure</p></li>
+        <li><span class="m-step-k">Research</span><strong>Member services</strong><p>Reviewed CCIFJ's website, services and events</p></li>
+        <li><span class="m-step-k">Design</span><strong>Member inquiries and staff review</strong><p>Connected inquiries, recommendations, matching and demand analysis</p></li>
+        <li><span class="m-step-k">Deploy</span><strong>Saved copy of CCIFJ's site</strong><p>Reverse-engineered the site and deployed the saved copy with Mirai on Azure</p></li>
       </ol>
     </section>
 
@@ -83,29 +83,29 @@
         <article class="m-agent">
           <p class="m-agent-no">A1 <span>Visitors · members</span></p>
           <h3>Multilingual Concierge</h3>
-          <p class="m-agent-ko">RAG-based guidance, bookings and problem-solving tailored to each visitor, in several languages</p>
+          <p class="m-agent-ko">Answers questions in several languages using CCIFJ documents retrieved through RAG</p>
           <p>Every answer carries source numbers and a source list, so readers can check the evidence themselves.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A2 <span>Members</span></p>
           <h3>Personal Membership Manager</h3>
-          <p class="m-agent-ko">Personal membership management</p>
+          <p class="m-agent-ko">Event and service recommendations for members</p>
           <p>Asks new members about their goals and interests, recommends events and services that fit, and explains why.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A3 <span>Staff</span></p>
           <h3>Evidence-based B2B Matching</h3>
           <p class="m-agent-ko">Business matching backed by evidence</p>
-          <p>Turns an introduction request into candidate companies with evidence for each condition. The AI does not decide; staff approve.</p>
+          <p>Suggests companies for an introduction request, with evidence for each requirement. Staff review and approve the suggestions.</p>
         </article>
         <article class="m-agent">
           <p class="m-agent-no">A4 <span>Staff · operations</span></p>
           <h3>Demand Insight</h3>
-          <p class="m-agent-ko">Understands demand for products and services, and the needs and motives behind it</p>
+          <p class="m-agent-ko">Summarizes member demand from inquiry, recommendation and matching data</p>
           <p>Uses data gathered by the other three agents to show what members want, which services are in demand, and which connections are needed.</p>
         </article>
       </div>
-      <p class="m-flow"><span>Member</span><i aria-hidden="true"></i><span>Staff</span><i aria-hidden="true"></i><span>Next decision</span> The four agents connect into one flow.</p>
+      <p class="m-flow"><span>Member inquiries</span><i aria-hidden="true"></i><span>Staff review</span><i aria-hidden="true"></i><span>Approval</span> Demand analysis uses data from member inquiries, recommendations and matching.</p>
     </section>
 
     <section class="m-section" aria-labelledby="screens-title">
@@ -194,7 +194,7 @@
           <dl>
             <div><dt><b>A1</b> Concierge <small>Multilingual Concierge</small></dt><dd>Answers questions from visitors and members in several languages, with sources.</dd></div>
             <div><dt><b>A2</b> Membership Manager <small>Personal Membership Manager</small></dt><dd>Recommends events and services that fit a new member's goals and interests.</dd></div>
-            <div class="mine"><dt><b><i aria-hidden="true">●</i> A3</b> B2B Matching <small>Evidence-based B2B Matching</small></dt><dd>Turns introduction requests into candidate companies with evidence for each condition; staff approve.</dd></div>
+            <div class="mine"><dt><b><i aria-hidden="true">●</i> A3</b> B2B Matching <small>Evidence-based B2B Matching</small></dt><dd>Suggests companies for introduction requests, with evidence for each requirement, for staff approval.</dd></div>
             <div class="mine"><dt><b><i aria-hidden="true">●</i> A4</b> Demand Insight <small>Demand Insight</small></dt><dd>Uses the gathered data to show staff what members need and which connections are needed.</dd></div>
           </dl>
         </div>
@@ -205,9 +205,9 @@
             <code id="m-p-path"></code>
           </div>
           <div class="m-panel-cols">
-            <div><p class="m-panel-k">What it does</p><p id="m-p-what">Boxes marked ● with a purple border are mine; grey boxes were built by teammates.</p></div>
-            <div><p class="m-panel-k" id="m-p-made-k">How to read it</p><p id="m-p-made">Click a box to pin its description; click it again to release.</p></div>
-            <div><p class="m-panel-k">Why</p><p id="m-p-why">Only the connected boxes and lines stay lit, so you can see where the data flows.</p></div>
+            <div><p class="m-panel-k">Contributions</p><p id="m-p-what">Boxes marked ● with a purple border are mine; grey boxes were built by teammates.</p></div>
+            <div><p class="m-panel-k" id="m-p-made-k">Pin a description</p><p id="m-p-made">Click a box to pin its description; click it again to release.</p></div>
+            <div><p class="m-panel-k">Show connections</p><p id="m-p-why">Only the connected boxes and lines stay lit, so you can see where the data flows.</p></div>
           </div>
         </div>
       </div>
@@ -227,7 +227,6 @@
         <p class="m-kicker">WHY “MIRAI”</p>
         <h2 id="close-title">Future, <span lang="ja">未来</span></h2>
         <p>Our team name, Mirai, sounds the same in Korean and Japanese, and means “future” in both.</p>
-        <p class="m-close-quote">For us, Mirai means building a better future together.</p>
       </div>
     </section>
 
