@@ -189,11 +189,8 @@
 .hero-proof strong{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .hero-proof span{display:block;margin-top:3px;font-size:12.5px;color:rgba(233,223,245,.8)}
 
-/* Contact enhancements: 1-click email copy, signature footer */
+/* Contact enhancements: signature footer */
 .contact-section{--jk-accent:#7351b5}
-.copy-btn{display:inline-flex;align-items:center;gap:7px;background:#faf9f6;color:var(--ink);border:1.5px solid #c9bddb;padding:10px 16px;min-height:44px;border-radius:8px;font-size:13.5px;font-weight:650}
-.copy-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
-.copy-btn[data-copied="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .foot-brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:10px;letter-spacing:.8px}
 .foot-brand .brand-mark{display:block;width:18px;height:18px;flex-shrink:0}
 footer{align-items:center;font-size:10px}
@@ -215,7 +212,6 @@ footer{align-items:center;font-size:10px}
   .hero-proof span{font-size:11.5px}
   .contact-row{gap:12px 16px;margin:22px 0}
   .email-link{font-size:22px}
-  .copy-btn{padding:9px 14px;font-size:13px}
   footer{flex-wrap:wrap;gap:10px 16px;margin-top:44px;font-size:9.5px}
 }
-@media print{.copy-btn,.hero-proof{display:none!important}}
+@media print{.hero-proof{display:none!important}}
