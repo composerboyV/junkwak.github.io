@@ -74,7 +74,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   // (selector, variant, stagger-ms) — stagger is applied to the Nth matching element inside its group.
   const groups = [
     ['.hero-copy > *', '', 100],
-    ['.hero-proof > a', '', 70],
     ['.hero-portrait', 'reveal-left', 200],
     ['.hero-footer > *', '', 80],
     ['.section-heading > div > *', 'reveal-down', 80],

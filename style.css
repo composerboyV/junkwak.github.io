@@ -168,26 +168,14 @@
 .sidebar{--jk-accent:#c8a9fb}
 .brand{display:inline-flex;align-items:center;line-height:1;letter-spacing:0;color:#faf9f6}
 .brand .brand-mark{display:block;width:48px;height:48px;flex-shrink:0}
-.sidebar-bottom{display:flex;flex-direction:column;gap:12px}
-.sidebar-links{display:flex;gap:16px;align-items:center}
-.sidebar-links a{display:inline-flex;gap:6px;font-size:12.5px;color:#e4deed}
-.sidebar-links a:hover{color:#c8a9fb}
 
-/* Hero enhancements: contrast-safe @ AICU, concrete lead, actions, proof strip */
+/* Hero enhancements: contrast-safe @ AICU, concrete lead */
 .hero h2{color:#faf9f6;font-weight:700;font-size:clamp(22px,2.4vw,32px);gap:6px 10px}
 .hero h2 .at{color:rgba(243,233,255,.68);font-size:.8em;font-weight:500;letter-spacing:0}
 .hero h2 .co{color:#c8a9fb;font-weight:750;letter-spacing:-.5px}
 .hero-lead{margin-top:16px;font-size:clamp(14.5px,1.35vw,17.5px);line-height:1.78;color:rgba(245,241,252,.92);max-width:590px;font-weight:450}
 .hero .hero-actions{margin-top:28px;gap:10px 12px}
 .hero .button.primary{gap:14px;font-size:13.5px;font-weight:650;padding:12px 20px;min-height:44px}
-.hero .button.ghost{gap:10px;font-size:13.5px;font-weight:600;padding:12px 18px;min-height:44px;background:rgba(255,255,255,.07)}
-.hero .button.subtle{gap:6px;font-size:13.5px;font-weight:600;padding:10px 8px;min-height:44px;color:#dec9ff}
-.hero .button.subtle:hover{color:#fff}
-.hero-proof{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.hero-proof a{display:block;padding:4px 0;transition:transform .18s}
-.hero-proof a:hover{transform:translateY(-2px)}
-.hero-proof strong{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.hero-proof span{display:block;margin-top:3px;font-size:12.5px;color:rgba(233,223,245,.8)}
 
 /* Contact enhancements: signature footer */
 .contact-section{--jk-accent:#7351b5}
@@ -196,7 +184,6 @@
 footer{align-items:center;font-size:10px}
 
 @media(max-width:800px){
-  .sidebar-bottom{display:none}
   .brand .brand-mark{width:32px;height:32px}
   .sidebar-intro{margin:0 auto 0 14px}
   .hero-inner{padding:24px 22px 28px;min-height:calc(100svh - 68px)}
@@ -205,13 +192,8 @@ footer{align-items:center;font-size:10px}
   .hero h2{font-size:21px;gap:4px 8px}
   .hero-lead{font-size:14.5px;line-height:1.68;margin-top:12px}
   .hero .hero-actions{margin-top:22px;gap:8px 10px}
-  .hero .button.primary,.hero .button.ghost{padding:11px 16px;font-size:13px}
-  .hero .button.subtle{width:100%;padding:6px 2px;min-height:38px;font-size:13px}
-  .hero-proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding-top:16px}
-  .hero-proof strong{font-size:16px}
-  .hero-proof span{font-size:11.5px}
+  .hero .button.primary{padding:11px 16px;font-size:13px}
   .contact-row{gap:12px 16px;margin:22px 0}
   .email-link{font-size:22px}
   footer{flex-wrap:wrap;gap:10px 16px;margin-top:44px;font-size:9.5px}
 }
-@media print{.hero-proof{display:none!important}}
