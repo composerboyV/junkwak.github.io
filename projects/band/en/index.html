@@ -52,9 +52,8 @@
           <a href="#decision"><span>02</span> Features</a>
           <a href="#merge"><span>03</span> Merging two bands</a>
           <a href="#architecture"><span>04</span> Architecture</a>
-          <a href="#timeline"><span>05</span> What changed along the way</a>
-          <a href="#result"><span>06</span> Results</a>
-          <a href="#evidence"><span>07</span> Evidence</a>
+          <a href="#result"><span>05</span> Results</a>
+          <a href="#evidence"><span>06</span> Evidence</a>
         </nav>
       </aside>
       <article class="case-article" aria-label="How WE ARE BAND was built">
@@ -68,14 +67,14 @@
           <h2 id="decision-title"><span>02</span> Features <small>FEATURES</small></h2>
           <div class="decision"><h3>Features: song selection, sheet music, videos and schedules</h3><p>In song picks, anyone can suggest a song and mark “I want to play this”. On the board, members upload sheet music by part (PDF or image) and can filter by part; practice and performance videos are sorted into recommended songs, performances, practice and practice songs. The schedule looks like Google Calendar with attendance checks, and public holidays show on the calendar too.</p></div>
           <div class="device-showcase">
-            <h3>Public screens</h3>
-            <p>These screens are visible without logging in, and both bands use the same design. The shared home and schedule were captured after the merge (2026.11.18–24), and the videos page from 42 BAND before the merge (2026.11.17). Song picks, the sheet-music board and the photo album are members-only and not shown, and the footer with contact details was cropped out.</p>
+            <h3>Key screens</h3>
+            <p>Real band data is kept private without separate member consent, so these screenshots come from the synthetic-data demo. Guests see only band introductions and past concert photos; schedules, videos, boards and band pages unlock after sign-in.</p>
             <div class="device-grid device-grid-solo">
               <div class="device-stack">
-                <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/ shared home</span></div><a href="../../../assets/band/hub.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the shared home screen in full size"><img src="../../../assets/band/hub.jpg" width="1200" height="750" alt="WE ARE BAND shared home with a purple banner, band shortcuts and intro cards for 42 BAND and Akssamo" loading="lazy" decoding="async"></a><figcaption>Shared home · introductions and shortcuts for both bands</figcaption></figure>
+                <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/ shared home</span></div><a href="../../../assets/band/hub.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the shared home screen in full size"><img src="../../../assets/band/hub.jpg?v=20261213" width="1280" height="800" alt="WE ARE BAND shared home with live-stage hero, demo notice, band shortcuts and cards for 42 BAND and Akssamo" loading="lazy" decoding="async"></a><figcaption>Shared home · band cards and shortcuts</figcaption></figure>
                 <div class="device-pair">
-                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/42band/schedule</span></div><a href="../../../assets/band/now-schedule.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 BAND schedule screen in full size"><img src="../../../assets/band/now-schedule.jpg" width="1200" height="683" alt="42 BAND schedule page with a mini calendar, performance/practice/other filters and a monthly calendar" loading="lazy" decoding="async"></a><figcaption>Schedule · type filters and a monthly calendar</figcaption></figure>
-                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/videos</span></div><a href="../../../assets/band/videos.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the video collection screen in full size"><img src="../../../assets/band/videos.jpg" width="1200" height="683" alt="42 BAND video collection sorted into practice songs, performance videos and more" loading="lazy" decoding="async"></a><figcaption>Videos · recommended, performance, practice and practice-song categories</figcaption></figure>
+                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/42band/home</span></div><a href="../../../assets/band/home.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 BAND dashboard screen in full size"><img src="../../../assets/band/home.jpg?v=20261213" width="1360" height="800" alt="42 BAND home dashboard with dot calendar, recent videos, song voting, photo gallery, sheet-music board and live presence panel" loading="lazy" decoding="async"></a><figcaption>Band home · calendar, videos, gallery, songs &amp; board</figcaption></figure>
+                  <figure class="device-browser"><div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>/42band/schedule</span></div><a href="../../../assets/band/now-schedule.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 BAND schedule screen in full size"><img src="../../../assets/band/now-schedule.jpg?v=20261213" width="1360" height="800" alt="42 BAND schedule page with mini calendar, event type and attendee filters, and monthly calendar" loading="lazy" decoding="async"></a><figcaption>Schedule · type and attendee filters with monthly calendar</figcaption></figure>
                 </div>
               </div>
             </div>
@@ -125,36 +124,17 @@
             <noscript><p>Turn on JavaScript to see the diagram.</p></noscript>
           </div>
         </section>
-        <section id="timeline" class="case-section" aria-labelledby="timeline-title">
-          <h2 id="timeline-title"><span>05</span> What changed along the way <small>TIMELINE</small></h2>
-          <p>I built and deployed 42 BAND in five days, then moved the same structure to the second band, Akssamo, and kept improving it until early August. For Akssamo I built phone-number sign-up so members could join without email, and took the little-used chat out of the menu and then out of the code. In November I merged the two sites into one, and in December I closed the site because use had dropped. The table is based on the commit history of both repositories.</p>
-          <div class="incident-table-wrap">
-            <table class="incident-table">
-              <thead><tr><th scope="col">Date</th><th scope="col">What I did</th><th scope="col">Site</th></tr></thead>
-              <tbody>
-                <tr><td>07.06 – 10</td><td>First version: Google login and member approval, schedules and attendance, video collection and categories, sheet music attached by part, song picks (“I want to play this”), real-time chat</td><td>42 BAND</td></tr>
-                <tr><td>07.10</td><td>Moved to the second band and deployed; phone-number sign-up without email</td><td>Akssamo</td></tr>
-                <tr><td>07.13 – 20</td><td>Song picks sorted by votes and by closing soon, the “sheet-music board” with inline sheet viewing, chat removed from the menu</td><td>Akssamo</td></tr>
-                <tr><td>07.31</td><td>Merged the song management and archive features a band member sent as a PR, and fixed a song-deletion bug</td><td>Akssamo</td></tr>
-                <tr><td>08.04</td><td>Cleaned up the chat and notification code and tables</td><td>Akssamo</td></tr>
-                <tr><td>11.17</td><td>Cleared the backlog of PRs and issues: invite-code sign-up, local Supabase E2E and CI, privacy policy</td><td>Akssamo</td></tr>
-                <tr><td>11.17 – 18</td><td>Merged the two bands into one site with a shared home; old 42 BAND addresses now lead to the new site</td><td>WE ARE BAND</td></tr>
-                <tr><td>12.06</td><td>Closed the site because use had dropped (code and records kept)</td><td>WE ARE BAND</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
         <section id="result" class="case-section" aria-labelledby="result-title">
-          <h2 id="result-title"><span>06</span> Results <small>RESULT</small></h2>
+          <h2 id="result-title"><span>05</span> Results <small>RESULT</small></h2>
           <p>After merging on 2026.11.17–18, a single repository update deployed to both bands. Sign-up required an admin-issued invite code, and approval and admin rights stayed separate per band. As of 2026.11.18, there were 12 approved memberships across the two bands.</p>
           <p>On every push to main and every PR, GitHub Actions started a local Supabase instance and ran E2E checks automatically.</p>
           <p>For members who rarely used a computer, opening a separate website for schedules and sheet music proved inconvenient. Sharing moved back to KakaoTalk, usage dropped, and I closed the site on 2026.12.06.</p>
         </section>
         <section id="evidence" class="case-section" aria-labelledby="evidence-title">
-          <h2 id="evidence-title"><span>07</span> Evidence <small>EVIDENCE</small></h2>
+          <h2 id="evidence-title"><span>06</span> Evidence <small>EVIDENCE</small></h2>
           <dl class="evidence-details">
             <div><dt>Stack</dt><dd>Next.js 16 · React 19 · TypeScript · Supabase (PostgreSQL · Auth · Storage · Realtime) · Vercel · Playwright E2E · GitHub Actions</dd></div>
-            <div><dt>Records</dt><dd>Commit history of both repositories (42 BAND: 57; Akssamo / WE ARE BAND: 55, of which 25 were the November merge), PRs #11–#17, and public screens from 2026.11.17–18. The repositories are private.</dd></div>
+            <div><dt>Records</dt><dd>Commit history of both repositories (42 BAND: 57; Akssamo / WE ARE BAND: 55, of which 25 were the November merge), PRs #11–#17, and the synthetic-data demo (weareband-demo.vercel.app). The repositories are private.</dd></div>
           </dl>
         </section>
       </article>
