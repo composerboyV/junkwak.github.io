@@ -14,14 +14,14 @@
   <title>서비스별 관리자 웹 | 곽준기 포트폴리오</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../project.css?v=20261124">
+  <link rel="stylesheet" href="../../project.css?v=20261213">
   <script src="../../project.js" defer></script>
   <script data-goatcounter="https://junkwak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header" id="top">
-    <a class="case-brand" href="../../" aria-label="곽준기 포트폴리오 처음으로">jk<span>.</span><span class="brand-name">곽준기 <small>JUNKI KWAK</small></span></a>
+    <a class="case-brand" href="../../" aria-label="곽준기 포트폴리오 처음으로"><svg class="brand-mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M18 10H27V42L17 52H6V43H15L18 40Z"/><path fill="currentColor" d="M33 10H42V52H33Z"/><path fill="currentColor" d="M46 33L59 52H48.5L45 45V35Z"/><polygon fill="var(--jk-accent,#c8a9fb)" points="45,28 59,10 48.5,10 45,16"/></svg><span class="brand-name">곽준기 <small>JUNKI KWAK</small></span></a>
     <nav aria-label="주요 메뉴"><a href="../../#projects" aria-current="page">프로젝트</a><a href="../../#about">소개</a><a href="../../#contact">연락</a></nav>
   </header>
   <main id="main">
@@ -30,60 +30,103 @@
       <div class="case-kicker"><span>WORK / 실무</span><span>2026.03 — 2026.11</span></div>
       
       <h1>서비스별 관리자 웹</h1>
-      <p class="case-headline">스툴케어·피칼스캐너·피칼스캐너-M의 관리자 웹과 접근 통제</p>
-      <p class="case-summary">세 서비스의 운영자와 의료진이 사용자 기록과 검사 사진을 다루는 관리자 웹입니다. 서버에서 관리자 권한을 확인하고 사용자별 조회 범위를 제한했습니다.</p>
-      <dl class="case-highlights case-context"><div><dt>담당 범위</dt><dd>스툴케어 통합 관리자 웹과 피칼스캐너-M 의료진·관리자 웹은 새로 만들었습니다. 피칼스캐너 관리자 웹은 유지보수하면서 조회·내보내기 기능과 접근 통제를 추가했습니다.</dd></div><div><dt>중점</dt><dd>관리자 확인은 서버에서 하고, 조회 범위는 필요한 만큼만 열고, 조회와 내보내기는 기록으로 남깁니다.</dd></div></dl>
+      <p class="case-headline">스툴케어·피칼스캐너·피칼스캐너-M의 운영·의료진 웹</p>
+      <p class="case-summary">세 서비스의 운영자와 의료진이 사용자 기록과 검사 사진을 다루는 관리자 웹입니다. 서비스마다 쓰는 사람과 서버 구조가 달라 각각 따로 두고, 관리자 확인과 조회 범위 제한은 모두 서버에서 처리했습니다.</p>
+      <dl class="case-highlights case-context"><div><dt>담당 범위</dt><dd>스툴케어 통합 관리자 웹은 화면과 API 모듈을 새로 만들었습니다. 피칼스캐너-M은 의료진 전용 웹과 기관별 접근 통제를 구축·정비했고, 피칼스캐너는 유지보수하면서 조회·내보내기 기능과 사진 접근 통제를 보강했습니다.</dd></div><div><dt>핵심 원칙</dt><dd>관리자 권한과 조회 범위는 서버에서 확인하고, 검사 사진 접근·내보내기를 제한하며, 조회와 열람 이력을 남깁니다.</dd></div></dl>
     </div>
     <div class="case-layout">
       <aside class="case-contents">
         <nav aria-label="프로젝트 목차">
           <p class="contents-label">목차 <span>CONTENTS</span></p>
-          <a href="#problem" aria-current="location"><span>01</span> 배경과 목표</a>
+          <a href="#overview" aria-current="location"><span>01</span> 한눈에 보기</a>
           <a href="#sites"><span>02</span> 세 관리자 웹</a>
-          <a href="#security"><span>03</span> 보안에서 중점을 둔 것</a>
+          <a href="#security"><span>03</span> 공통 접근 통제</a>
           <a href="#result"><span>04</span> 결과</a>
           <a href="#evidence"><span>05</span> 확인 자료</a>
         </nav>
       </aside>
       <article class="case-article" aria-label="서비스별 관리자 웹 개발 이야기">
-        <section id="problem" class="case-section" aria-labelledby="problem-title">
-          <h2 id="problem-title"><span>01</span> 배경과 목표 <small lang="en">CONTEXT</small></h2>
-          <p>관리자 웹은 일반 사용자 화면과 달리 여러 사람의 기록과 사진을 한꺼번에 볼 수 있습니다. 로그인한 사용자의 관리자 권한과 조회 범위를 서버에서 확인해야 했습니다.</p>
-          <p>세 서비스는 서버 구성도, 쓰는 사람(운영팀, 병원 담당자, 의료진)도 다릅니다. 서비스마다 관리자 웹을 따로 두고, 접근 통제도 각 서비스에 맞게 넣었습니다.</p>
+        <section id="overview" class="case-section" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span>01</span> 한눈에 보기 <small lang="en">OVERVIEW</small></h2>
+          <p>관리자 웹은 일반 앱과 달리 여러 사람의 기록과 검사 사진을 한꺼번에 조회할 수 있습니다. 세 서비스는 서버 구조도, 쓰는 사람(사내 운영팀·병원 담당자·임상 의료진)도 달라 각각 별도 웹으로 두고 접근 통제를 각 구조에 맞게 적용했습니다.</p>
+          <div class="incident-table-wrap">
+            <table class="incident-table">
+              <thead><tr><th scope="col">서비스</th><th scope="col">사용자</th><th scope="col">역할 · 주요 기능</th><th scope="col">기술</th></tr></thead>
+              <tbody>
+                <tr><td>스툴케어</td><td class="nowrap">운영팀</td><td>신규 개발 · 한·미 기록 통합 조회, 구독·쿠폰, 문의 처리, AI 사용량, 엑셀·ZIP 내보내기</td><td>React · MUI · NestJS</td></tr>
+                <tr><td>피칼스캐너</td><td class="nowrap">운영팀 · 병원</td><td>유지보수 · 기관별 통계, 저장 카테고리, 엑셀·사진 ZIP 내보내기, 사용량 모니터링</td><td>Next.js · Firebase</td></tr>
+                <tr><td>피칼스캐너-M</td><td class="nowrap">의료진 · 관리자</td><td>구축·정비 · 기관별 검사 이력, 계정·감사 관리, 사이버보안 시험 대응</td><td>SvelteKit · Go</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
         <section id="sites" class="case-section" aria-labelledby="sites-title">
           <h2 id="sites-title"><span>02</span> 세 관리자 웹 <small lang="en">ADMIN SITES</small></h2>
-          <div class="decision"><h3>스툴케어 · 한국·미국 통합 관리자 웹</h3><p>한국과 미국 서버에 나뉜 사용자 기록, 구독 현황, 문의를 한 화면에서 조회하는 운영 웹입니다. 기록은 엑셀로, 사진은 ZIP으로 내려받을 수 있습니다. 화면 전체와, 화면이 쓰는 국가별 API 모듈(조회·로그인 확인·문의·AI 사용량)을 새로 만들었습니다. React · TypeScript · MUI · NestJS.</p></div>
-          <div class="decision"><h3>피칼스캐너 · 관리자 웹</h3><p>기관, 사용자, 검사 기록을 조회하고 통계를 보는 운영 웹입니다. 기존 웹에 조건별 검사 묶음을 저장하는 카테고리, 사진 ZIP·엑셀 내보내기, 사용량 모니터링을 추가했습니다. Next.js · Firebase.</p></div>
-          <div class="decision"><h3>피칼스캐너-M · 의료진·관리자 웹</h3><p>의료진이 같은 기관 참여자의 검사 이력을 보고, 관리자는 계정·기관·감사 기록을 관리하는 웹입니다. 의료기기 소프트웨어의 일부로 새로 만들었고, 사이버보안 시험의 대상에 포함됩니다.</p></div>
+          <ol class="sec-items">
+            <li>
+              <h3>스툴케어 · 한국·미국 통합 관리자 웹</h3>
+              <dl>
+                <div><dt>대상</dt><dd>사내 운영팀 (한국·미국 서버 통합 운영)</dd></div>
+                <div><dt>역할</dt><dd>웹 화면 전체와 국가별 관리자 API 모듈(조회·로그인 확인·문의·AI 사용량) 신규 개발</dd></div>
+                <div><dt>기능</dt><dd>한국과 미국 서버에 나뉜 사용자 기록, 구독·쿠폰 현황, 문의, AI 사용량을 한 화면에서 조회합니다. 기록은 엑셀(10,000건 단위)로, 사진은 건수와 용량 상한을 둔 묶음 ZIP으로 내려받을 수 있습니다.</dd></div>
+                <div><dt>접근 통제</dt><dd>한국 서버에서 로그인 세션을 확인하고, 미국 API도 요청마다 세션 유효성을 검증한 뒤에만 응답합니다. 기록·구독 화면은 조회 전용으로 두고, 문의 화면에서만 처리 상태와 메모를 수정합니다.</dd></div>
+                <div><dt>기술</dt><dd>React · Vite · MUI · NestJS · TypeScript</dd></div>
+              </dl>
+            </li>
+            <li>
+              <h3>피칼스캐너 · 관리자 웹</h3>
+              <dl>
+                <div><dt>대상</dt><dd>사내 운영팀 · 협력 병원 담당자</dd></div>
+                <div><dt>역할</dt><dd>기존 운영 웹 유지보수, 조회·내보내기 기능 추가, 사진 접근 통제 보강</dd></div>
+                <div><dt>기능</dt><dd>기관·사용자·검사 기록 조회와 통계 화면에 조건별 검사 묶음을 저장하는 카테고리, 사진 ZIP·엑셀 내보내기, 사용량 모니터링을 추가했습니다.</dd></div>
+                <div><dt>접근 통제</dt><dd>서버가 관리하는 권한 정보로 관리자 여부를 확인합니다. 검사 사진은 로그인한 관리자만 받을 수 있는 경로로만 제공하고, 엑셀 내보내기에는 사진 링크 대신 파일 이름만 넣었습니다.</dd></div>
+                <div><dt>기술</dt><dd>Next.js · TypeScript · Firebase</dd></div>
+              </dl>
+            </li>
+            <li>
+              <h3>피칼스캐너-M · 의료진·관리자 웹</h3>
+              <dl>
+                <div><dt>대상</dt><dd>임상 참여 의료진 · 시스템 관리자</dd></div>
+                <div><dt>역할</dt><dd>의료진 전용 웹 화면 및 서버 접근 통제 구축, 기관별 조회 제한·사이버보안 기준 정비</dd></div>
+                <div><dt>기능</dt><dd>의료진이 같은 기관 참여자의 검사 이력을 확인하고, 관리자가 계정·기관·감사 기록을 관리합니다. 2등급 의료기기 소프트웨어의 일부로 사이버보안 시험 대상에 포함됩니다.</dd></div>
+                <div><dt>접근 통제</dt><dd>의료진 전용 로그인과 역할별 메뉴를 두고, 같은 기관 참여자 기록만 조회하도록 제한했습니다. 로그인·열람 감사 기록, 단일 기기 세션, 미사용 시 자동 로그아웃을 적용해 보안 시험 기준에 맞췄습니다.</dd></div>
+                <div><dt>기술</dt><dd>SvelteKit · TypeScript · Tailwind CSS · Go</dd></div>
+              </dl>
+            </li>
+          </ol>
         </section>
         <section id="security" class="case-section" aria-labelledby="security-title">
-          <h2 id="security-title"><span>03</span> 보안에서 중점을 둔 것 <small lang="en">ACCESS CONTROL</small></h2>
-          <div class="decision"><h3>관리자인지는 서버가 확인합니다</h3><p>화면에서 메뉴를 숨기는 것만으로는 막을 수 없어서, 관리자인지 아닌지는 서버가 확인합니다. 스툴케어는 한국 서버 한 곳에서 로그인을 확인하고, 미국 API는 요청마다 그 세션이 유효한지 확인한 뒤에만 응답합니다. 확인에 실패하거나 연결이 끊기면 통과시키지 않습니다. 피칼스캐너는 관리자 여부를 서버가 관리하는 권한 정보로 판단합니다. 피칼스캐너-M은 의료진 전용 로그인을 두고 역할에 따라 메뉴를 나눴습니다.</p></div>
-          <div class="decision"><h3>볼 수 있는 범위를 좁혔습니다</h3><p>스툴케어의 기록·구독 화면은 조회만 하고, 문의 화면에서만 처리 상태와 메모를 바꿀 수 있습니다. 관리자 웹은 데이터베이스에 직접 연결하지 않고 API를 거쳐서만 데이터를 다룹니다. 피칼스캐너-M의 의료진은 같은 기관 참여자의 기록만 볼 수 있습니다.</p></div>
-          <div class="decision"><h3>검사 사진은 로그인한 관리자만 받습니다</h3><p>검사 사진의 접근과 내보내기를 제한했습니다. 피칼스캐너는 사진을 로그인한 관리자만 받을 수 있는 경로로 제공하고, 엑셀 내보내기에는 사진 링크 대신 파일 이름을 넣었습니다. 스툴케어는 내보내기에 건수와 용량 상한을 두고, 사진은 묶음으로 나눠 받게 했습니다.</p></div>
-          <div class="decision"><h3>누가 무엇을 봤는지 남깁니다</h3><p>스툴케어는 누가 무엇을 조회했는지 기록으로 남깁니다. 피칼스캐너-M은 로그인 성공·실패와 검사 열람을 감사 기록으로 남기고, 한 계정에 세션을 하나만 허용하며, 오래 쓰지 않으면 자동으로 로그아웃합니다.</p></div>
+          <h2 id="security-title"><span>03</span> 공통 접근 통제 <small lang="en">ACCESS CONTROL</small></h2>
+          <p>세 서비스는 서버와 사용자 구성이 다르지만, 아래 네 가지 기준은 공통으로 지켰습니다.</p>
+          <ul class="check-list">
+            <li><strong>서버 권한 확인</strong><span>화면에서 메뉴를 숨기는 것만으로 막지 않고, 모든 조회·변경 API가 서버에서 권한과 세션 유효성을 확인합니다. 확인에 실패하거나 인증 연결이 끊기면 요청을 거부합니다.</span></li>
+            <li><strong>최소 조회 범위</strong><span>데이터베이스에 직접 붙지 않고 API를 거쳐 필요한 범위만 엽니다. 조회 전용과 수정 가능 화면을 분리하고, 기관 단위 격리가 필요한 화면은 소속 기관 데이터만 응답합니다.</span></li>
+            <li><strong>사진·내보내기 통제</strong><span>검사 사진은 인증된 관리자 경로로만 내려받고, 외부로 전달될 수 있는 엑셀에는 사진 주소 대신 파일 이름만 넣었습니다. 대량 내려받기는 건수와 용량 상한을 두어 분할 처리했습니다.</span></li>
+            <li><strong>조회·감사 이력</strong><span>누가 언제 어떤 기록과 사진을 열람했는지 서버에 남깁니다. 의료기기 대상 웹에는 로그인 성공·실패 추적, 단일 기기 세션 유지, 미사용 시 자동 로그아웃까지 함께 적용했습니다.</span></li>
+          </ul>
         </section>
         <section id="result" class="case-section" aria-labelledby="result-title">
           <h2 id="result-title"><span>04</span> 결과 <small lang="en">RESULT</small></h2>
-          <p><strong>스툴케어</strong> 한국·미국 사용자 기록, 구독·쿠폰, 문의를 한 웹에서 조회하고 내려받습니다. 2026년 10월에 배포했습니다.</p>
-          <p><strong>피칼스캐너</strong> 조건으로 묶은 검사 기록과 사진을 한 번에 내려받고, 검사 사진은 로그인한 관리자만 볼 수 있습니다.</p>
-          <p><strong>피칼스캐너-M</strong> 의료진·관리자 웹은 앱과 함께 사이버보안 시험을 받았고, 적용 항목 30개가 모두 적합으로 나왔습니다.</p>
+          <ul class="result-list">
+            <li><strong>스툴케어</strong><span>2026년 10월에 배포했습니다. 한국·미국 사용자 기록, 구독·쿠폰, 문의, AI 사용량을 한 웹에서 조회하고 내려받을 수 있게 정리했습니다.</span></li>
+            <li><strong>피칼스캐너</strong><span>조건별 저장 카테고리와 사진 ZIP·엑셀 내보내기를 운영에 반영했고, 로그인한 관리자만 검사 사진을 받도록 접근 경로를 정리했습니다.</span></li>
+            <li><strong>피칼스캐너-M</strong><span>앱과 함께 의료기기 사이버보안 자체 시험을 진행해 적용 항목 30개 모두 적합으로 확인했고, 임상시험계획 승인까지 이어졌습니다.</span></li>
+          </ul>
         </section>
         <section id="evidence" class="case-section" aria-labelledby="evidence-title">
           <h2 id="evidence-title"><span>05</span> 확인 자료 <small lang="en">EVIDENCE</small></h2>
           <dl class="evidence-details">
-            <div><dt>기술</dt><dd>React · TypeScript · Vite · MUI · NestJS · Next.js · Firebase</dd></div>
-            <div><dt>화면·구성도</dt><dd>회사 내부 운영 도구라 스크린샷과 시스템 구성도는 싣지 않았습니다. 소스는 사내 저장소에서 관리합니다.</dd></div>
+            <div><dt>기술</dt><dd>React · Vite · MUI · NestJS · Next.js · Firebase · SvelteKit · Go · TypeScript</dd></div>
+            <div><dt>운영 범위</dt><dd>사내 운영팀 · 협력 병원 · 임상 의료진용 내부 관리자 웹 3종</dd></div>
             <div><dt>관련 프로젝트</dt><dd><a href="../stoolcare/">스툴케어</a> · <a href="../fecal-qa/">피칼스캐너</a> · <a href="../fecal-m/">피칼스캐너-M</a></dd></div>
+            <div><dt>공개 범위</dt><dd>회사 내부 운영 도구라 화면 스크린샷과 시스템 구성도는 싣지 않았습니다. 소스는 사내 저장소에서 관리합니다.</dd></div>
           </dl>
-          
         </section>
       </article>
     </div>
     <div class="case-next">
       <a class="back-link" href="../../#admin">← 전체 프로젝트</a>
-      <a class="next-link" href="../band/"><span>다음 프로젝트</span><strong>42 BAND · 악사모 <span aria-hidden="true">↗</span></strong></a>
+      <a class="next-link" href="../band/"><span>다음 프로젝트</span><strong>WE ARE BAND · 42 BAND · 악사모 <span aria-hidden="true">↗</span></strong></a>
     </div>
   </main>
   <footer class="site-footer"><span>© 2026 JUNKI KWAK</span><span>PROJECT NOTES</span><a href="#top">맨 위로 ↑</a></footer>

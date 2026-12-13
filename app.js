@@ -74,6 +74,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   // (selector, variant, stagger-ms) — stagger is applied to the Nth matching element inside its group.
   const groups = [
     ['.hero-copy > *', '', 100],
+    ['.hero-proof > a', '', 70],
     ['.hero-portrait', 'reveal-left', 200],
     ['.hero-footer > *', '', 80],
     ['.section-heading > div > *', 'reveal-down', 80],
@@ -120,3 +121,29 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
   tagged.forEach(el => observer.observe(el));
 }
+
+// 1-click email copy button in 07 Contact.
+document.querySelectorAll('[data-copy-email]').forEach(btn => {
+  const defaultLabel = btn.textContent;
+  let timer;
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.copyEmail;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const input = document.createElement('input');
+      input.value = email;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      input.remove();
+    }
+    btn.textContent = EN ? 'Copied ✓' : '복사됨 ✓';
+    btn.dataset.copied = 'true';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.textContent = defaultLabel;
+      delete btn.dataset.copied;
+    }, 2000);
+  });
+});

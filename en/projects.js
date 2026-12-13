@@ -90,9 +90,10 @@ const projects = [
       "Python",
       "FastAPI",
       "React",
+      "Gemini",
       "Mistral AI"
     ],
-    "role": "Deep-analysis agent / Planning & development",
+    "role": "Stage 2 deep-analysis agent & web UI",
     "url": "../projects/hackathon/en/"
   },
   {

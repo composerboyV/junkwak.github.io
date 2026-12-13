@@ -87,9 +87,10 @@ const projects = [
       "Python",
       "FastAPI",
       "React",
+      "Gemini",
       "Mistral AI"
     ],
-    "role": "심층 분석 에이전트 / 기획·개발",
+    "role": "2단계 심층 분석 에이전트 · 웹 담당",
     "url": "./projects/hackathon/"
   },
   {

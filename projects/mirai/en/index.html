@@ -17,17 +17,17 @@
   <link rel="alternate" hreflang="en" href="https://composerboyv.github.io/junkwak.github.io/projects/mirai/en/">
   <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../../project.css?v=20261208">
-  <link rel="stylesheet" href="../mirai.css?v=20261211">
-  <script src="../mirai.js?v=20261208" defer></script>
+  <link rel="stylesheet" href="../../../project.css?v=20261213">
+  <link rel="stylesheet" href="../mirai.css?v=20261213">
+  <script src="../mirai.js?v=20261213" defer></script>
   <link rel="stylesheet" href="../../../architecture-viewer.css">
-  <script src="../../../architecture-viewer.js?v=20261208" defer></script>
+  <script src="../../../architecture-viewer.js?v=20261212" defer></script>
   <script data-goatcounter="https://junkwak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <a class="case-brand" href="../../../en/" aria-label="Back to the start of Junki Kwak's portfolio">jk<span>.</span><span class="brand-name">Junki Kwak <small>곽준기</small></span></a>
+    <a class="case-brand" href="../../../en/" aria-label="Back to the start of Junki Kwak's portfolio"><svg class="brand-mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M18 10H27V42L17 52H6V43H15L18 40Z"/><path fill="currentColor" d="M33 10H42V52H33Z"/><path fill="currentColor" d="M46 33L59 52H48.5L45 45V35Z"/><polygon fill="var(--jk-accent,#c8a9fb)" points="45,28 59,10 48.5,10 45,16"/></svg><span class="brand-name">Junki Kwak <small>곽준기</small></span></a>
     <nav aria-label="Main menu"><a href="../../../en/#projects" aria-current="page">Projects</a><a href="../../../en/#about">About</a><a href="../../../en/#contact">Contact</a><span class="lang-switch" aria-label="Language"><span aria-current="true">EN</span><span aria-hidden="true">|</span><a class="lang-link" href="../" hreflang="ko" lang="ko">KR</a></span></nav>
   </header>
   <main id="main" class="m-page">
@@ -59,9 +59,9 @@
         <div class="m-meta-role">
           <p class="m-meta-k">My role <span>Team of 5</span></p>
           <ul class="m-role-chips">
-            <li>Web platform</li><li>Azure infrastructure</li><li>Channel integrations</li><li>A3 B2B matching</li><li>A4 demand insight</li>
+            <li>Web platform</li><li>Odoo CRM clone</li><li>Azure infrastructure</li><li>A3 review UI &amp; gate</li><li>Insight v1 (→ A4)</li>
           </ul>
-          <p class="m-meta-note">A1 Concierge and A2 Membership Manager were built by teammates.</p>
+          <p class="m-meta-note">Teammates built A1, A2, WhatsApp and Prisme.ai; for A3 &amp; A4, I built the staff review UI, approval flow and Insight agent v1 while a teammate built the Python engine and A4 chat extension.</p>
         </div>
         <dl class="m-meta-facts">
           <div><dt>Period</dt><dd>42 hours · Nov 9–11, 2026</dd></div>
@@ -75,9 +75,9 @@
       <h2 id="approach-title" class="m-h2"><span>01</span>Site research and demo build</h2>
       <p class="m-text">We started by reading CCIFJ's service guides and event listings. Based on that, we split the work across four agents: member Q&amp;A, event and service recommendations, B2B candidate matching, and demand summaries. For the demo, we reverse-engineered CCIFJ's website into a saved copy, added the Mirai search box and member pages, and deployed it on Azure.</p>
       <ol class="m-steps">
-        <li><span class="m-step-k">Research</span><strong>Services &amp; events</strong><p>Mapped CCIFJ's member services and events from its site</p></li>
-        <li><span class="m-step-k">Design</span><strong>Member &amp; staff agents</strong><p>Two for members (Q&amp;A, picks) and two for staff (matching, demand)</p></li>
-        <li><span class="m-step-k">Deploy</span><strong>Saved copy of CCIFJ's site</strong><p>Reverse-engineered the site and deployed the saved copy with Mirai on Azure</p></li>
+        <li><span class="m-step-k">Research</span><strong>Services &amp; events</strong><p>Mapped CCIFJ's member service guides and yearly event pages directly.</p></li>
+        <li><span class="m-step-k">Design</span><strong>Member &amp; staff agents</strong><p>Split roles across two member agents (Q&amp;A, picks) and two staff agents (matching, demand).</p></li>
+        <li><span class="m-step-k">Deploy</span><strong>Saved copy of CCIFJ's site</strong><p>Reverse-engineered the site, injected Mirai pages and widgets, and deployed on Azure.</p></li>
       </ol>
     </section>
 
@@ -106,7 +106,7 @@
           <p class="m-agent-no">A4 <span>Staff · operations</span></p>
           <h3>Demand Insight</h3>
           <p class="m-agent-ko">Member demand summary for staff</p>
-          <p>Aggregates data from A1 inquiries, A2 recommendations and A3 matching to show staff which services see the most demand and which introductions are needed.</p>
+          <p>Computes aggregates in code from A1 inquiries, A2 recommendations and A3 matching, then answers by citing those figures only. Hides low-count rows and turns findings into follow-up tasks.</p>
         </article>
       </div>
       <p class="m-flow"><span>Introduction request</span><i aria-hidden="true"></i><span>Evidence review</span><i aria-hidden="true"></i><span>Proposal approval</span> No proposal goes out to a company without staff approval.</p>
@@ -115,7 +115,9 @@
     <section class="m-section" aria-labelledby="screens-title">
       <h2 id="screens-title" class="m-h2"><span>03</span>Screens</h2>
       <div class="m-shots">
-        <figure class="m-shot m-shot-wide"><div class="m-shot-video"><video controls playsinline muted preload="metadata" poster="../../../assets/hackathon-tokyo/screens/crm-companies.jpg"><source src="../../../assets/hackathon-tokyo/mirai-demo.mp4" type="video/mp4"></video></div><figcaption>Staff workspace walkthrough (22s) — company CRM, A1 conversation history, A2 and A4 insights <em>Mock data</em></figcaption></figure>
+        <figure class="m-shot"><div class="m-shot-video"><video controls playsinline muted preload="metadata" poster="../../../assets/hackathon-tokyo/screens/mirai-a3-poster.jpg"><source src="../../../assets/hackathon-tokyo/mirai-a3.mp4" type="video/mp4"></video></div><figcaption>A3 · B2B matching walkthrough (26s) — introduction request, per-criterion evidence, web research and staff approval <em>Mock data</em></figcaption></figure>
+        <figure class="m-shot"><div class="m-shot-video"><video controls playsinline muted preload="metadata" poster="../../../assets/hackathon-tokyo/screens/mirai-a4-poster.jpg"><source src="../../../assets/hackathon-tokyo/mirai-a4.mp4" type="video/mp4"></video></div><figcaption>A4 · Demand insight walkthrough (20s) — code-computed aggregates, low-count hiding and follow-up tasks <em>Mock data</em></figcaption></figure>
+        <figure class="m-shot m-shot-wide"><div class="m-shot-video"><video controls playsinline muted preload="metadata" poster="../../../assets/hackathon-tokyo/screens/crm-companies.jpg"><source src="../../../assets/hackathon-tokyo/mirai-demo.mp4" type="video/mp4"></video></div><figcaption>Staff workspace overview (22s) — company CRM, A1 conversation history, A2 and A4 insights <em>Mock data</em></figcaption></figure>
         <figure class="m-shot m-shot-wide"><a href="../../../assets/hackathon-tokyo/screens/ask-mirai.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Ask Mirai question box in full size"><img src="../../../assets/hackathon-tokyo/screens/ask-mirai.jpg" width="1200" height="210" alt="Ask Mirai search widget with sample question buttons" loading="lazy"></a><figcaption>Ask Mirai widget — injected via script without modifying the underlying page <em>Custom UI</em></figcaption></figure>
         <figure class="m-shot"><a href="../../../assets/hackathon-tokyo/screens/crm-companies.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the staff CRM screen in full size"><img src="../../../assets/hackathon-tokyo/screens/crm-companies.jpg" width="1440" height="900" alt="Odoo-style list of company and contact cards" loading="lazy"></a><figcaption>Staff CRM — companies and contacts <em>Mock data</em></figcaption></figure>
         <figure class="m-shot"><a href="../../../assets/hackathon-tokyo/screens/event-calendar.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the event calendar screen in full size"><img src="../../../assets/hackathon-tokyo/screens/event-calendar.jpg" width="1440" height="900" alt="November 2026 event calendar with the details of a selected event" loading="lazy"></a><figcaption>Event calendar — dates taken from the document library <em>Mock data</em></figcaption></figure>
@@ -130,7 +132,7 @@
             <p class="m-arch-title">Mirai system overview</p>
             <p class="m-arch-sub">Requests from the visitor pages, the staff workspace, WhatsApp and Prisme.ai all go through the Node.js web server core and on to the Python agent service. Proposals to companies must pass the approval gate before they go to Odoo or GetResponse (connected to mock environments instead of real accounts during the hackathon).</p>
           </div>
-          <p class="m-arch-legend"><span class="mine"><b aria-hidden="true">●</b> Mine</span><span class="both"><b aria-hidden="true">◐</b> Shared</span><span>Teammates</span></p>
+          <p class="m-arch-legend"><span class="mine"><b aria-hidden="true">●</b> Mine</span><span class="both"><b aria-hidden="true">◐</b> Co-built</span><span>Teammate</span><span class="ext">External</span></p>
         </div>
         <p class="m-arch-hint" aria-hidden="true">Scroll sideways to see the whole diagram →</p>
         <div class="m-arch-scroll" tabindex="0" aria-label="System diagram, scrolls horizontally">
@@ -160,21 +162,23 @@
               <path data-e="py_llm" data-head="1" d="M642 466 H751" marker-end="url(#m-head)"></path>
               <path data-e="py_sql" data-head="1" d="M642 528 H751" marker-end="url(#m-head)"></path>
               <path data-e="ins" data-head="1" class="dashed" d="M626 320 H720 V446 H751" marker-end="url(#m-head)"></path>
+              <path data-e="g_a3" data-head="1" class="gate-flow" d="M366 522 H338 V188 H365" marker-end="url(#m-head)"></path>
+              <path data-e="g_out" data-head="1" class="gate-flow" d="M626 188 H674 V232 H751" marker-end="url(#m-head)"></path>
               <path data-e="dep" data-head="1" d="M240 464 H329" marker-end="url(#m-head)"></path>
             </svg>
             <span class="m-glabel" style="left:40px;top:32px">Channels</span>
             <span class="m-glabel" style="left:40px;top:404px">Deployment</span>
             <span class="m-glabel" style="left:752px;top:32px">Data · external</span>
             <span class="m-glabel" style="left:752px;top:400px">Models · agent storage</span>
-            <span class="m-glabel m-glabel-accent" style="left:344px;top:24px">AZURE APP SERVICE · mirai-ccifj</span>
+            <span class="m-glabel m-glabel-accent" style="left:344px;top:24px">AZURE APP SERVICE</span>
             <span class="m-glabel" style="left:362px;top:62px">Node.js server</span>
             <span class="m-glabel" style="left:362px;top:414px">Python agent service · FastAPI</span>
-            <span class="m-glabel" style="left:508px;top:371px">X-Agent-Key</span>
+            <span class="m-glabel" style="left:508px;top:371px">Service auth</span>
             <span class="m-glabel" style="left:668px;top:478px">JSON Schema</span>
             <span class="m-glabel" style="left:266px;top:436px">push</span>
             <button type="button" class="m-node mine" data-id="c1" style="left:40px;top:60px;width:200px;height:64px"><b><i aria-hidden="true">●</i> Visitor · member pages</b><small>CCIFJ copy + Mirai</small></button>
-            <button type="button" class="m-node mine" data-id="c2" style="left:40px;top:144px;width:200px;height:64px"><b><i aria-hidden="true">●</i> Staff workspace</b><small>/admin/ · 4 languages</small></button>
-            <button type="button" class="m-node mine" data-id="c3" style="left:40px;top:228px;width:200px;height:64px"><b><i aria-hidden="true">●</i> WhatsApp</b><small>Meta webhook · signed</small></button>
+            <button type="button" class="m-node mine" data-id="c2" style="left:40px;top:144px;width:200px;height:64px"><b><i aria-hidden="true">●</i> Staff workspace</b><small>/admin/ · Odoo-style CRM</small></button>
+            <button type="button" class="m-node" data-id="c3" style="left:40px;top:228px;width:200px;height:64px"><b>WhatsApp</b><small>Meta webhook · signed</small></button>
             <button type="button" class="m-node" data-id="c4" style="left:40px;top:312px;width:200px;height:64px"><b>Prisme.ai</b><small>Signed bridge</small></button>
             <button type="button" class="m-node both" data-id="deploy" style="left:40px;top:432px;width:200px;height:64px"><b><i aria-hidden="true">◐</i> GitHub Actions</b><small>Azure OIDC deploy · shared</small></button>
             <button type="button" class="m-node mine" data-id="core" style="left:366px;top:84px;width:260px;height:64px"><b><i aria-hidden="true">●</i> Web server core</b><small>Auth · page injection · cache</small></button>
@@ -183,13 +187,13 @@
             <button type="button" class="m-node mine" data-id="insight" style="left:366px;top:292px;width:260px;height:56px"><b><i aria-hidden="true">●</i> Insight agent v1</b><small>plan → search → report</small></button>
             <button type="button" class="m-node m-node-sm" data-id="a1" style="left:366px;top:436px;width:124px;height:52px"><b>A1 Concierge</b><small>Sourced answers</small></button>
             <button type="button" class="m-node m-node-sm" data-id="a2" style="left:502px;top:436px;width:124px;height:52px"><b>A2 Membership</b><small>Tailored picks</small></button>
-            <button type="button" class="m-node m-node-sm mine" data-id="a3" style="left:366px;top:496px;width:124px;height:52px"><b><i aria-hidden="true">●</i> A3 B2B match</b><small>Companies + evidence</small></button>
-            <button type="button" class="m-node m-node-sm mine" data-id="a4" style="left:502px;top:496px;width:124px;height:52px"><b><i aria-hidden="true">●</i> A4 Insight</b><small>Demand analysis</small></button>
+            <button type="button" class="m-node m-node-sm both" data-id="a3" style="left:366px;top:496px;width:124px;height:52px"><b><i aria-hidden="true">◐</i> A3 B2B match</b><small>Companies + evidence</small></button>
+            <button type="button" class="m-node m-node-sm both" data-id="a4" style="left:502px;top:496px;width:124px;height:52px"><b><i aria-hidden="true">◐</i> A4 Insight</b><small>Demand analysis</small></button>
             <button type="button" class="m-node mine" data-id="d1" style="left:752px;top:60px;width:240px;height:56px"><b><i aria-hidden="true">●</i> Azure MySQL</b><small>Least-privilege account · TLS</small></button>
             <button type="button" class="m-node mine" data-id="d2" style="left:752px;top:132px;width:240px;height:56px"><b><i aria-hidden="true">●</i> Blob Storage</b><small>3,826 images moved out</small></button>
-            <button type="button" class="m-node mine" data-id="d3" style="left:752px;top:204px;width:240px;height:56px"><b><i aria-hidden="true">●</i> Odoo · GetResponse</b><small>Integration outbox</small></button>
-            <button type="button" class="m-node mine" data-id="d4" style="left:752px;top:276px;width:240px;height:56px"><b><i aria-hidden="true">●</i> French public company APIs</b><small>Company data · BODACC</small></button>
-            <button type="button" class="m-node" data-id="d5" style="left:752px;top:428px;width:240px;height:56px"><b>Mistral · Claude · OpenAI</b><small>JSON Schema · embeddings</small></button>
+            <button type="button" class="m-node mine" data-id="d3" style="left:752px;top:204px;width:240px;height:56px"><b><i aria-hidden="true">●</i> Odoo CRM · mock sync</b><small>Reverse-engineered Odoo · outbox</small></button>
+            <button type="button" class="m-node ext" data-id="d4" style="left:752px;top:276px;width:240px;height:56px"><b>French public company APIs</b><small>Company data · BODACC</small></button>
+            <button type="button" class="m-node ext" data-id="d5" style="left:752px;top:428px;width:240px;height:56px"><b>Mistral · Claude · OpenAI</b><small>JSON Schema · embeddings</small></button>
             <button type="button" class="m-node" data-id="d6" style="left:752px;top:500px;width:240px;height:56px"><b>SQLite</b><small>State · knowledge index</small></button>
           </div>
         </div>
@@ -198,8 +202,8 @@
           <dl>
             <div><dt><b>A1</b> Concierge <small>Multilingual Concierge</small></dt><dd>Answers questions from visitors and members in several languages, with sources.</dd></div>
             <div><dt><b>A2</b> Membership Manager <small>Personal Membership Manager</small></dt><dd>Recommends events and services that fit a new member's goals and interests.</dd></div>
-            <div class="mine"><dt><b><i aria-hidden="true">●</i> A3</b> B2B Matching <small>Evidence-based B2B Matching</small></dt><dd>Suggests companies for introduction requests, with evidence for each requirement, for staff approval.</dd></div>
-            <div class="mine"><dt><b><i aria-hidden="true">●</i> A4</b> Demand Insight <small>Demand Insight</small></dt><dd>Uses the gathered data to show staff what members need and which connections are needed.</dd></div>
+            <div class="both"><dt><b><i aria-hidden="true">◐</i> A3</b> B2B Matching <small>Evidence-based B2B Matching</small></dt><dd>Suggests companies for introduction requests with per-criterion evidence for staff approval. I built the staff review and approval UI; a teammate built the Python auto-matching and web enrichment engine.</dd></div>
+            <div class="both"><dt><b><i aria-hidden="true">◐</i> A4</b> Demand Insight <small>Demand Insight</small></dt><dd>Answers demand and trend questions by citing code-computed aggregates only. I built Insight agent v1 and the staff workspace; a teammate extended it into the A4 staff chat.</dd></div>
           </dl>
         </div>
         <div class="m-panel" aria-live="polite">
@@ -209,7 +213,7 @@
             <code id="m-p-path"></code>
           </div>
           <div class="m-panel-cols">
-            <div><p class="m-panel-k">Contributions</p><p id="m-p-what">Boxes marked ● with a purple border are mine; grey boxes were built by teammates.</p></div>
+            <div><p class="m-panel-k">Contributions</p><p id="m-p-what">Solid purple (●) is Mine, dashed purple (◐) is Co-built, grey is Teammate, and dotted grey is External.</p></div>
             <div><p class="m-panel-k" id="m-p-made-k">Pin a description</p><p id="m-p-made">Click a box to pin its description; click it again to release.</p></div>
             <div><p class="m-panel-k">Show connections</p><p id="m-p-why">Only the connected boxes and lines stay lit, so you can see where the data flows.</p></div>
           </div>
@@ -219,8 +223,7 @@
 
     <section class="m-section" aria-labelledby="time-title">
       <h2 id="time-title" class="m-h2"><span>05</span>Hackathon photos</h2>
-      <div class="m-photos" aria-label="Photos from the hackathon"><figure><a href="../../../assets/hackathon-tokyo/photos/coding.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of us at work in full size"><img src="../../../assets/hackathon-tokyo/photos/coding.jpg" width="1400" height="934" alt="Working at a laptop while looking at the screen together with a teammate" loading="lazy" decoding="async"></a><figcaption>At work</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pair-debug.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the debugging photo in full size"><img src="../../../assets/hackathon-tokyo/photos/pair-debug.jpg" width="1400" height="934" alt="Two teammates looking at one laptop to work through a problem" loading="lazy" decoding="async"></a><figcaption>Debugging together</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/venue.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the venue photo in full size"><img src="../../../assets/hackathon-tokyo/photos/venue.jpg" width="1400" height="934" alt="Hackathon venue with many teams working at long tables" loading="lazy" decoding="async"></a><figcaption>The venue</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pitch-countdown.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo from just before the pitch in full size"><img src="../../../assets/hackathon-tokyo/photos/pitch-countdown.jpg" width="1400" height="934" alt="Team Mirai getting ready in front of the pitch timer" loading="lazy" decoding="async"></a><figcaption>Just before the pitch</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pitch-bow.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of the bow after the pitch in full size"><img src="../../../assets/hackathon-tokyo/photos/pitch-bow.jpg" width="1400" height="934" alt="The team bowing in front of the MIRAI screen after the pitch" loading="lazy" decoding="async"></a><figcaption>Bowing after the pitch</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/third-place-call.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of the 3rd place announcement in full size"><img src="../../../assets/hackathon-tokyo/photos/third-place-call.jpg" width="1400" height="934" alt="Team Mirai on stage hearing the 3rd place announcement" loading="lazy" decoding="async"></a><figcaption>3rd place announced</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/third-place-board.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of the 3rd place prize board in full size"><img src="../../../assets/hackathon-tokyo/photos/third-place-board.jpg" width="1400" height="934" alt="Team members holding the 3rd Place board" loading="lazy" decoding="async"></a><figcaption>3rd place prize board</figcaption></figure><figure><a href="../../../assets/hackathon-tokyo/photos/award-stage.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the award photo in full size"><img src="../../../assets/hackathon-tokyo/photos/award-stage.jpg" width="1400" height="934" alt="The whole team standing on the 42 Asia Hackathon stage with the 3rd place board" loading="lazy" decoding="async"></a><figcaption>Award ceremony</figcaption></figure></div>
-      <p class="m-note">Photos: taken at the 42 Asia Hackathon 2026 in Tokyo.</p>
+      <div class="m-photos" aria-label="Photos from the hackathon"><figure><a href="../../../assets/hackathon-tokyo/photos/event-logo-card.png" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 Asia Hackathon 2026 in Tokyo logo in full size"><img src="../../../assets/hackathon-tokyo/photos/event-logo-card.png" width="1400" height="989" alt="Official 42 Asia Hackathon 2026 in Tokyo title logo" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/coding.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of us at work in full size"><img src="../../../assets/hackathon-tokyo/photos/coding.jpg" width="1400" height="934" alt="Working at a laptop while looking at the screen together with a teammate" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pair-debug.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the debugging photo in full size"><img src="../../../assets/hackathon-tokyo/photos/pair-debug.jpg" width="1400" height="934" alt="Teammates looking at one laptop to work through a problem" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pitch-mirai.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the MIRAI pitch photo in full size"><img src="../../../assets/hackathon-tokyo/photos/pitch-mirai.jpg" width="1400" height="934" alt="Presenting the MIRAI agents slide on stage" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/pitch-bow.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the photo of the bow after the pitch in full size"><img src="../../../assets/hackathon-tokyo/photos/pitch-bow.jpg" width="1400" height="934" alt="The team bowing in front of the MIRAI screen after the pitch" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/gyeongsan-banner.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the 42 Gyeongsan banner photo in full size"><img src="../../../assets/hackathon-tokyo/photos/gyeongsan-banner.jpg" width="1400" height="934" alt="Staff taking a group photo of 42 Gyeongsan holding the hackathon banner" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/team-third-place.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Team Mirai 3rd place photo in full size"><img src="../../../assets/hackathon-tokyo/photos/team-third-place.jpg" width="1400" height="934" alt="All five Team Mirai members holding the 3rd Place board" loading="lazy" decoding="async"></a></figure><figure><a href="../../../assets/hackathon-tokyo/photos/all-participants.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full hackathon group photo in full size"><img src="../../../assets/hackathon-tokyo/photos/all-participants.jpg" width="1400" height="788" alt="Group photo of all 42 Asia Hackathon 2026 participants" loading="lazy" decoding="async"></a></figure></div>
     </section>
 
     <section class="m-close" aria-labelledby="close-title">
@@ -230,7 +233,8 @@
       <div class="m-close-copy">
         <p class="m-kicker">WHY “MIRAI”</p>
         <h2 id="close-title">Future, <span lang="ja">未来</span></h2>
-        <p>Our team name, Mirai, sounds the same in Korean and Japanese, and means “future” in both.</p>
+        <p>Our team name, Mirai, sounds the same in Korean and Japanese and means “future” in both. Five of us from 42 Gyeongsan joined the hackathon in Tokyo and picked the name for a service built to support members and staff across languages.</p>
+        <p>In 42 hours we built and deployed the web platform and four working agents, finishing 3rd place (¥50,000). It was my first hackathon, so I was nervous at first, but it turned out to be a genuinely fun and meaningful experience.</p>
       </div>
     </section>
 

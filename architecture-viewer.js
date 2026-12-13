@@ -41,21 +41,27 @@
     let placeholder = null;
     let position = null;
     let diagramScroll = null;
-    const redraw = () => requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    const redraw = cb => requestAnimationFrame(() => {
+      diagram.dispatchEvent(new CustomEvent('ax-refresh'));
+      window.dispatchEvent(new Event('resize'));
+      if (cb) requestAnimationFrame(cb);
+    });
 
     function restore() {
       if (!placeholder) return;
       placeholder.replaceWith(diagram);
       placeholder = null;
       document.documentElement.classList.remove('architecture-viewer-open');
-      if (diagramScroll) {
-        const scroll = diagram.querySelector('.ax-scroll, .m-arch-scroll');
-        scroll.scrollLeft = diagramScroll.left;
-        scroll.scrollTop = diagramScroll.top;
-      }
+      const saved = diagramScroll;
       window.scrollTo({ left: position.x, top: position.y, behavior: 'instant' });
       open.focus({ preventScroll: true });
-      redraw();
+      redraw(() => {
+        if (!saved) return;
+        const scroll = diagram.querySelector('.ax-scroll, .m-arch-scroll');
+        if (!scroll) return;
+        scroll.scrollLeft = Math.min(saved.left, Math.max(0, scroll.scrollWidth - scroll.clientWidth));
+        scroll.scrollTop = Math.min(saved.top, Math.max(0, scroll.scrollHeight - scroll.clientHeight));
+      });
     }
 
     function dismiss() {

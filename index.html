@@ -28,16 +28,16 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./photos.css">
+  <link rel="stylesheet" href="./style.css?v=20261213">
+  <link rel="stylesheet" href="./photos.css?v=20261213">
   <script src="./projects.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261213" defer></script>
   <script data-goatcounter="https://junkwak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <aside class="sidebar">
-    <a class="brand" href="#about" aria-label="곽준기 포트폴리오 처음으로">jk<span>.</span></a>
+    <a class="brand" href="#about" aria-label="곽준기 포트폴리오 처음으로"><svg class="brand-mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M18 10H27V42L17 52H6V43H15L18 40Z"/><path fill="currentColor" d="M33 10H42V52H33Z"/><path fill="currentColor" d="M46 33L59 52H48.5L45 45V35Z"/><polygon fill="var(--jk-accent,#c8a9fb)" points="45,28 59,10 48.5,10 45,16"/></svg></a>
     <p class="lang-switch" aria-label="언어 선택"><a class="lang-link" href="./en/" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><span aria-current="true">KR</span></p>
     <div class="sidebar-intro"><strong>JUNKI KWAK</strong><span>Full Stack Engineer</span></div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="메뉴"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -50,7 +50,7 @@
       <a href="#press"><span>06</span> Press</a>
       <a href="#contact"><span>07</span> Contact</a>
     </nav>
-    <div class="sidebar-bottom"><a href="mailto:ruito@naver.com">Email <span>↗</span></a><span class="edition">PORTFOLIO / 2026</span></div>
+    <div class="sidebar-bottom"><div class="sidebar-links"><a href="https://github.com/composerboyV" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:ruito@naver.com">Email <span>↗</span></a></div><span class="edition">PORTFOLIO / 2026</span></div>
   </aside>
   <main id="main">
     <section id="about" class="hero">
@@ -62,15 +62,21 @@
         <div class="hero-top"><span class="eyebrow">PORTFOLIO · 2026</span><span class="current"><i></i> AICU · 개발팀 연구원</span></div>
         <div class="hero-copy">
           <h1>JUNKI<br>KWAK<span class="period">.</span></h1>
-          <h2 lang="en">Full Stack Engineer <span class="at">@ AICU</span></h2>
-          <p class="tagline" lang="en">Healthcare apps · AI agents · Security.</p>
-          <div class="hero-actions"><a class="button primary" href="#projects">프로젝트 살펴보기 <span>↗</span></a></div>
+          <h2 lang="en">Full Stack Engineer <span class="at">@</span> <span class="co">AICU</span></h2>
+          <p class="hero-lead">헬스케어 앱과 AI 에이전트를 개발·운영하고 있습니다. 결제 검증부터 관리자 웹, 의료기기 사이버보안까지 끝까지 맡고 있습니다.</p>
+          <div class="hero-actions"><a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="button ghost" href="https://github.com/composerboyV" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="button subtle" href="https://bidscope-demo-283931429442.us-central1.run.app/workspace/" target="_blank" rel="noopener noreferrer">BidScope 라이브 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-proof" aria-label="주요 실적 바로가기">
+          <a href="./projects/stoolcare/"><strong>7개국 배포</strong><span>스툴케어 iOS·Android</span></a>
+          <a href="./projects/mirai/"><strong>도쿄 3위</strong><span>42 Asia Hackathon 2026</span></a>
+          <a href="./projects/hackathon/"><strong>AI 에이전트</strong><span>BidScope · Mirai</span></a>
+          <a href="./projects/fecal-m/"><strong>결제 · 보안</strong><span>구독 검증 · 의료기기</span></a>
         </div>
       </div>
     </section>
     <section id="experience" class="section">
       <header class="section-heading"><div><span class="eyebrow">02</span><h2 lang="en">Experience</h2></div><span class="section-note">2025.10 — 현재</span></header>
-      <article class="experience-row"><div class="experience-meta"><span class="pill">현재 재직 중</span><h3>AICU</h3><p>2025.10 — 현재</p></div><div class="experience-body"><h3>개발팀 연구원 <span>Full Stack Engineer</span></h3><p>스툴케어·피칼스캐너·피칼스캐너-M의 앱과 API를 개발·운영하고 있습니다. 인앱 구독 결제, 서비스별 관리자 웹, 의료기기 사이버보안 검증, RAG·AI 에이전트 개발에 더해 개발 PM도 함께 맡고 있습니다.</p><ul class="plain-list"><li><strong>앱</strong><span>스툴케어 · 피칼스캐너 · 피칼스캐너-M(의료기기 앱)</span></li><li><strong>API</strong><span>협력사용 AI 분석 API · 대량 요청을 위한 비동기 처리 구조</span></li><li><strong>운영</strong><span>서비스별 관리자 웹</span></li><li><strong>보안</strong><span>회사 보안 담당 · 피칼스캐너-M 사이버보안 검증</span></li></ul><a class="text-link" href="#projects">프로젝트별 기여 보기 ↓</a></div></article>
+      <article class="experience-row"><div class="experience-meta"><span class="pill">현재 재직 중</span><h3>AICU</h3><p>2025.10 — 현재</p></div><div class="experience-body"><h3>개발팀 연구원 <span>Full Stack Engineer</span></h3><p>스툴케어·피칼스캐너·피칼스캐너-M의 앱과 API를 개발·운영하고 있습니다. 인앱 구독 결제, 서비스별 관리자 웹, 의료기기 사이버보안 검증, RAG·AI 에이전트 개발에 더해 개발 PM도 함께 맡고 있습니다.</p><ul class="plain-list"><li><strong>앱</strong><span>스툴케어 · 피칼스캐너 · 피칼스캐너-M(의료기기 앱)</span></li><li><strong>API</strong><span>협력사용 AI 분석 API · 비동기 구조 재설계 (시험 환경 동시 요청 1,000건 약 18초 처리)</span></li><li><strong>운영</strong><span>서비스별 관리자 웹</span></li><li><strong>보안</strong><span>회사 보안 담당 · 피칼스캐너-M 사이버보안 검증</span></li></ul><a class="text-link" href="#projects">프로젝트별 기여 보기 ↓</a></div></article>
       <div class="learning"><h3>수상 · 교육 · 자격</h3><ul><li><span>2026.11</span><p>42 Asia Hackathon 2026 in Tokyo <small>The CCIFJ Challenge 3위 · 42 Gyeongsan 팀</small></p></li><li><span>2025.10 — 11</span><p>생성형 AI를 활용한 블록체인 비즈니스 모델링 <small>80시간</small></p></li><li><span>2025.05</span><p>정보처리기사 <small>필기 합격</small></p></li><li><span>2024.12</span><p>UC Berkeley <small>Leadership for Global Innovators Program 수료</small></p></li></ul></div>
       <div class="personal-story has-bg">
         <div class="personal-story-bg" aria-hidden="true">
@@ -93,8 +99,8 @@
     </section>
     <section id="skills" class="section">
       <header class="section-heading"><div><span class="eyebrow">04</span><h2 lang="en">Skills</h2></div></header>
-      <div class="skills-grid"><article><span class="skill-index">01 / CLIENT</span><h3>Mobile & Web</h3><p>Flutter로 헬스케어 앱을 만들고,<br>React·Next.js로 관리자 웹을 개발하고 있습니다.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Vite</span><span>MUI</span><span>Supabase</span></div></article><article><span class="skill-index">02 / SERVER</span><h3>Backend & Data</h3><p>NestJS·Go·FastAPI로 API를 설계하고,<br>대량 AI 분석 요청은 비동기 큐로 처리하고 있습니다.</p><div class="tags"><span>NestJS</span><span>Node.js</span><span>FastAPI</span><span>Go</span><span>Python</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>BullMQ</span><span>JWT</span><span>OpenAPI</span></div></article><article><span class="skill-index">03 / DELIVERY</span><h3>Infra & Workflow</h3><p>GCP·Azure에 서비스를 컨테이너로 배포하고,<br>CI와 E2E 테스트로 배포 전 검증까지 챙기고 있습니다.</p><div class="tags"><span>Docker</span><span>Kubernetes</span><span>GCP</span><span>Azure</span><span>Firebase</span><span>GitLab CI</span><span>GitHub Actions</span><span>Jest</span><span>Make</span><span>Git</span></div></article><article><span class="skill-index">04 / AI AGENTS</span><h3>AI & Systems</h3><p>RAG와 JSON Schema로 AI 에이전트를 만들고 있고,<br>C·C++로는 셸과 HTTP 서버를 직접 구현했습니다.</p><div class="tags"><span>LLM Agents</span><span>RAG</span><span>JSON Schema</span><span>Human-in-the-loop</span><span>OpenAI API</span><span>Gemini API</span><span>Ollama</span><span>MCP</span><span>OCR</span><span>C</span><span>C++</span><span>Linux</span><span>Shell</span></div></article></div>
-      <p class="also-used"><span>Also used</span> AI 코딩 에이전트(Claude Code · Codex) · C# · .NET 8 · WPF · MVVM · epoll · CGI · MiniLibX · Readline · GDB · Ren'Py · Notion · Figma</p>
+      <div class="skills-grid"><article><span class="skill-index">01 / CLIENT</span><h3>Mobile & Web</h3><p>Flutter로 헬스케어 앱을 만들고,<br>React·Next.js로 관리자 웹을 개발하고 있습니다.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Vite</span><span>MUI</span><span>Supabase</span></div></article><article><span class="skill-index">02 / SERVER</span><h3>Backend & Data</h3><p>NestJS·Go·FastAPI로 API를 설계하고,<br>대량 AI 분석 요청은 비동기 큐로 처리하고 있습니다.</p><div class="tags"><span>NestJS</span><span>Node.js</span><span>FastAPI</span><span>Go</span><span>Python</span><span>PostgreSQL</span><span>MySQL</span><span>Prisma</span><span>Redis</span><span>BullMQ</span><span>JWT</span><span>OpenAPI</span></div></article><article><span class="skill-index">03 / DELIVERY</span><h3>Infra & Workflow</h3><p>GCP·Azure에 서비스를 컨테이너로 배포하고,<br>CI와 E2E 테스트로 배포 전 검증까지 챙기고 있습니다.</p><div class="tags"><span>Docker</span><span>Kubernetes</span><span>GCP</span><span>Azure</span><span>Firebase</span><span>GitLab CI</span><span>GitHub Actions</span><span>Jest</span><span>Make</span><span>Git</span></div></article><article><span class="skill-index">04 / AI AGENTS</span><h3>AI & Systems</h3><p>RAG와 JSON Schema로 AI 에이전트를 만들고 있고,<br>C·C++로는 셸과 HTTP 서버를 직접 구현했습니다.</p><div class="tags"><span>LLM Agents</span><span>RAG</span><span>JSON Schema</span><span>Human-in-the-loop</span><span>OpenAI API</span><span>Gemini API</span><span>Mistral AI</span><span>Ollama</span><span>MCP</span><span>OCR</span><span>C</span><span>C++</span><span>Linux</span><span>Shell</span></div></article></div>
+      <p class="also-used"><span>Also used</span> AI 코딩 에이전트(Claude Code · Codex) · AWS · C# · .NET 8 · WPF · MVVM · epoll · CGI · MiniLibX · Readline · GDB · Ren'Py · Notion · Figma</p>
     </section>
     <section id="education" class="section">
       <header class="section-heading"><div><span class="eyebrow">05</span><h2 lang="en">Education</h2></div></header>
@@ -102,9 +108,9 @@
     </section>
     <section id="press" class="section">
       <header class="section-heading"><div><span class="eyebrow">06</span><h2 lang="en">Press</h2></div><p class="section-note">참여한 활동이 소개된 기사입니다.</p></header>
-      <div class="education-list press-list"><article><span>2026.11.20 · 전자신문</span><div><h3><a href="https://www.etnews.com/20261120000198" target="_blank" rel="noopener noreferrer">42경산, 글로벌 무대서 혁신 AI·SW 역량 입증… '2026년 42 아시아 해커톤' 3위 입상 ↗</a></h3><p>42 Asia Hackathon 2026 in Tokyo 3위 · TEAM Mirai 개발 참여</p></div></article><article><span>2025.08.20 · 경북일보</span><div><h3><a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4049844" target="_blank" rel="noopener noreferrer">경산이노베이션아카데미, 미래 AI 인재 육성 앞장서 ↗</a></h3><p>42경산 교육생 봉사 동아리의 초등학생 AI 코딩 교실</p></div></article><article><span>2024.12.19 · 전자신문</span><div><h3><a href="https://www.etnews.com/20241219000100" target="_blank" rel="noopener noreferrer">과기정통부 지원 '42경산', “도약 향한 첫걸음” 성과공유회 개최 ↗</a></h3><p>42경산 성과공유회 · 포티투 밴드 드럼과 총괄</p></div></article><article><span>2024.11.24 · 위키트리</span><div><h3><a href="https://www.wikitree.co.kr/articles/1002876" target="_blank" rel="noopener noreferrer">'42경산, KT Cloud IDC' 견학 통해 디지털 시대 핵심 기술 경험 ↗</a></h3><p>KT Cloud 데이터센터(IDC) 견학 참여</p></div></article></div>
+      <div class="education-list press-list"><article><span>2026.12.10 · 전자신문</span><div><h3><a href="https://www.etnews.com/20261210000214" target="_blank" rel="noopener noreferrer">'동료와 함께 성장하는 SW 인재'… 42경산, 2026 성과공유회 성료 ↗</a></h3><p>2026 42경산 성과공유회 · 비전공자 출신 현업 개발자 취업 사례 발표 및 TEAM Mirai 소개</p></div></article><article><span>2026.11.20 · 전자신문</span><div><h3><a href="https://www.etnews.com/20261120000198" target="_blank" rel="noopener noreferrer">42경산, 글로벌 무대서 혁신 AI·SW 역량 입증… '2026년 42 아시아 해커톤' 3위 입상 ↗</a></h3><p>42 Asia Hackathon 2026 in Tokyo 3위 · TEAM Mirai 개발 참여</p></div></article><article><span>2025.08.20 · 경북일보</span><div><h3><a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4049844" target="_blank" rel="noopener noreferrer">경산이노베이션아카데미, 미래 AI 인재 육성 앞장서 ↗</a></h3><p>42경산 교육생 봉사 동아리의 초등학생 AI 코딩 교실</p></div></article><article><span>2024.12.19 · 전자신문</span><div><h3><a href="https://www.etnews.com/20241219000100" target="_blank" rel="noopener noreferrer">과기정통부 지원 '42경산', “도약 향한 첫걸음” 성과공유회 개최 ↗</a></h3><p>42경산 성과공유회 · 포티투 밴드 드럼과 총괄</p></div></article><article><span>2024.11.24 · 위키트리</span><div><h3><a href="https://www.wikitree.co.kr/articles/1002876" target="_blank" rel="noopener noreferrer">'42경산, KT Cloud IDC' 견학 통해 디지털 시대 핵심 기술 경험 ↗</a></h3><p>KT Cloud 데이터센터(IDC) 견학 참여</p></div></article></div>
     </section>
-    <section id="contact" class="section contact-section"><span class="eyebrow">07 / GET IN TOUCH</span><h2>연락은<br><span>언제든 환영합니다.</span></h2><p>개발·협업·채용 관련 문의는 아래 이메일로 보내주세요.</p><div class="contact-row"><a class="email-link" href="mailto:ruito@naver.com">ruito@naver.com</a></div><footer><span>© 2026 JUNKI KWAK</span><span>LAST UPDATED · 2026.12.12</span><a href="#about">BACK TO TOP ↑</a></footer></section>
+    <section id="contact" class="section contact-section"><span class="eyebrow">07 / GET IN TOUCH</span><h2>같이 만들 일이 있다면<br><span>편하게 메일 주세요.</span></h2><p>채용·협업 제안은 물론, 프로젝트 구현에 대한 가벼운 질문도 반갑습니다.</p><div class="contact-row"><a class="email-link" href="mailto:ruito@naver.com">ruito@naver.com</a><button type="button" class="copy-btn" data-copy-email="ruito@naver.com" aria-live="polite">이메일 복사</button></div><div class="contact-cards"><a class="contact-card" href="https://github.com/composerboyV" target="_blank" rel="noopener noreferrer"><strong>GitHub <span aria-hidden="true">↗</span></strong><span>composerboyV · 개인 프로젝트와 실험</span></a><a class="contact-card" href="https://bidscope-demo-283931429442.us-central1.run.app/workspace/" target="_blank" rel="noopener noreferrer"><strong>BidScope 라이브 <span aria-hidden="true">↗</span></strong><span>나라장터 RFP AI 심층 검토 (직접 실행 가능)</span></a><a class="contact-card" href="./projects/stoolcare/"><strong>스툴케어 <span aria-hidden="true">↗</span></strong><span>미국·한국 포함 7개국 배포 헬스케어 앱</span></a></div><footer><span class="foot-brand"><svg class="brand-mark" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 10H27V42L17 52H6V43H15L18 40Z"/><path fill="currentColor" d="M33 10H42V52H33Z"/><path fill="currentColor" d="M46 33L59 52H48.5L45 45V35Z"/><polygon fill="var(--jk-accent,#7351b5)" points="45,28 59,10 48.5,10 45,16"/></svg>© 2026 JUNKI KWAK</span><span>LAST UPDATED · 2026.12.13</span><a href="#about">BACK TO TOP ↑</a></footer></section>
   </main>
 </body>
 </html>
