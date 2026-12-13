@@ -189,22 +189,15 @@
 .hero-proof strong{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .hero-proof span{display:block;margin-top:3px;font-size:12.5px;color:rgba(233,223,245,.8)}
 
-/* Contact enhancements: 1-click email copy, quick-link cards, signature footer */
+/* Contact enhancements: 1-click email copy, signature footer */
 .contact-section{--jk-accent:#7351b5}
 .copy-btn{display:inline-flex;align-items:center;gap:7px;background:#faf9f6;color:var(--ink);border:1.5px solid #c9bddb;padding:10px 16px;min-height:44px;border-radius:8px;font-size:13.5px;font-weight:650}
 .copy-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
 .copy-btn[data-copied="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;max-width:860px}
-.contact-card{background:rgba(250,249,246,.84);border:1px solid #d5cde2;border-radius:10px;padding:16px 18px;display:block;transition:transform .18s,border-color .18s,background .18s}
-.contact-card:hover{background:#fff;border-color:var(--purple);transform:translateY(-2px)}
-.contact-card strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;color:var(--ink)}
-.contact-card strong span{color:var(--purple);font-weight:600}
-.contact-card > span{display:block;font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}
 .foot-brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:10px;letter-spacing:.8px}
 .foot-brand .brand-mark{display:block;width:18px;height:18px;flex-shrink:0}
 footer{align-items:center;font-size:10px}
 
-@media(max-width:1100px){.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
   .sidebar-bottom{display:none}
   .brand .brand-mark{width:32px;height:32px}
@@ -220,10 +213,9 @@ footer{align-items:center;font-size:10px}
   .hero-proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding-top:16px}
   .hero-proof strong{font-size:16px}
   .hero-proof span{font-size:11.5px}
-  .contact-cards{grid-template-columns:1fr;gap:10px;margin-top:20px}
   .contact-row{gap:12px 16px;margin:22px 0}
   .email-link{font-size:22px}
   .copy-btn{padding:9px 14px;font-size:13px}
   footer{flex-wrap:wrap;gap:10px 16px;margin-top:44px;font-size:9.5px}
 }
-@media print{.copy-btn,.hero-proof,.contact-cards{display:none!important}}
+@media print{.copy-btn,.hero-proof{display:none!important}}
