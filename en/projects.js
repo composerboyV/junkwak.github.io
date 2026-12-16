@@ -49,7 +49,6 @@ const projects = [
     "tags": [
       "Flutter",
       "Dart",
-      "Go",
       "Firebase"
     ],
     "role": "Maintenance / QA / App development",

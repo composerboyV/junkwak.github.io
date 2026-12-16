@@ -48,7 +48,6 @@ const projects = [
     "tags": [
       "Flutter",
       "Dart",
-      "Go",
       "Firebase"
     ],
     "role": "유지보수 / QA / 앱 개발",
